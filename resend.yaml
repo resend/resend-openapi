@@ -2546,6 +2546,15 @@ paths:
       tags:
         - Events
       summary: Send an event
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          schema:
+            type: string
+            maxLength: 256
+          description: >-
+            A unique key for the request, so the event starts Automation runs only once. Keys are scoped to the event name and the contact (`contact_id` or `email`, compared case-insensitively), so the same key with another event or contact is a separate request, and the same contact sent once by `contact_id` and once by `email` counts as two requests. A retry with the same key within 24 hours returns the first successful response, with the `idempotent-replayed: true` header, and starts no runs, even if the `payload` changed. A failed request is not stored, so it can be retried with the same key. Reusing the key while the first request is still running returns a 409. [Learn more](https://resend.com/docs/dashboard/automations/trigger#avoid-duplicate-runs)
       requestBody:
         content:
           application/json:
