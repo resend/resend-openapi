@@ -2300,6 +2300,7 @@ paths:
             enum:
               - enabled
               - disabled
+              - draining
           description: Filter automations by status.
         - $ref: '#/components/parameters/PaginationLimit'
         - $ref: '#/components/parameters/PaginationAfter'
@@ -7823,6 +7824,7 @@ components:
           enum:
             - enabled
             - disabled
+            - draining
           description: The current status of the automation.
         created_at:
           type: string
@@ -7856,6 +7858,7 @@ components:
           enum:
             - enabled
             - disabled
+            - draining
           description: The current status of the automation.
         created_at:
           type: string
