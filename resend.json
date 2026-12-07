@@ -11381,13 +11381,14 @@
               "condition",
               "contact_update",
               "contact_delete",
-              "add_to_segment"
+              "add_to_segment",
+              "policy"
             ],
             "description": "The type of automation step."
           },
           "config": {
             "type": "object",
-            "description": "Configuration for the step. Shape depends on `type`: - **trigger**: `{ event_name: string }` - **send_email**: `{ template: { id: string, variables?: object }, subject?: string, from?: string, reply_to?: string, topic_id?: string }` - **delay**: `{ duration: string }` — a human-readable duration (e.g. `\"30 minutes\"`) - **wait_for_event**: `{ event_name: string, timeout?: string, filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `\"1 hour\"`) - **condition**: A rule tree with `type` (`rule`, `and`, `or`), `field`, `operator`, and `value` - **contact_update**: `{ first_name?: string|object, last_name?: string|object, unsubscribed?: boolean|object, properties?: object }` - **contact_delete**: `{}` - **add_to_segment**: `{ segment_id: string }`\n"
+            "description": "Configuration for the step. Shape depends on `type`: - **trigger**: `{ event_name: string }` - **send_email**: `{ template: { id: string, variables?: object }, subject?: string, from?: string, reply_to?: string, topic_id?: string }` - **delay**: `{ duration: string }` — a human-readable duration (e.g. `\"30 minutes\"`) - **wait_for_event**: `{ event_name: string, timeout?: string, filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `\"1 hour\"`) - **condition**: A rule tree with `type` (`rule`, `and`, `or`), `field`, `operator`, and `value` - **contact_update**: `{ first_name?: string|object, last_name?: string|object, unsubscribed?: boolean|object, properties?: object }` - **contact_delete**: `{}` - **add_to_segment**: `{ segment_id: string }` - **policy**: `{ skip: \"never\" | \"always\" }` or `{ skip: \"for\", duration: string }`. Skips repeat entries: while a contact is inside this automation's window, new events for them start no run. `never` lets every event in. `for` lets a contact back in once `duration` has passed since they last entered (between `\"1 hour\"` and `\"90 days\"`). `always` lets each contact in once, until they go 6 months without triggering the automation. An automation can have at most one `policy` step, it must come right after the trigger, and the trigger must connect only to it. Leaving the step out behaves like `never`.\n"
           }
         }
       },
@@ -11409,13 +11410,14 @@
               "condition",
               "contact_update",
               "contact_delete",
-              "add_to_segment"
+              "add_to_segment",
+              "policy"
             ],
             "description": "The type of automation step."
           },
           "config": {
             "type": "object",
-            "description": "Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `\"30 minutes\"`). For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration.\n"
+            "description": "Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `\"30 minutes\"`). For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration. For `policy` steps, config contains `{ skip: \"never\" | \"always\" }` or `{ skip: \"for\", duration: string }` where `duration` is a human-readable duration.\n"
           }
         }
       },
@@ -11743,7 +11745,8 @@
               "condition",
               "contact_update",
               "contact_delete",
-              "add_to_segment"
+              "add_to_segment",
+              "policy"
             ],
             "description": "The type of automation step."
           },
