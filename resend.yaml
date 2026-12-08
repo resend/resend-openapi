@@ -7096,9 +7096,8 @@ components:
             properties:
               object:
                 type: string
-                enum:
-                  - automation
                 description: The type of the resource that uses this one.
+                example: automation
               id:
                 type: string
                 description: The ID of the resource that uses this one.
