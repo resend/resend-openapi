@@ -80,13 +80,231 @@ paths:
       tags:
         - Emails
       summary: Retrieve a list of emails
+      description: >-
+        Lists sent emails, newest first. Add any of the search parameters
+        (`query`, `from`, `to`, `cc`, `bcc`, `subject`, `last_event`,
+        `api_key_id`, `start_date`, `end_date`) to search instead. Different
+        parameters are combined with AND, and a comma list in one parameter is
+        an OR.
+
+
+        A search with `query` or a field filter looks at the last 14 days
+        unless you pass `start_date` and `end_date`. A search with only
+        `last_event` or `api_key_id` looks at your whole data retention.
+        Searches are limited to 2 requests per second and 5,000 a day per
+        team. Past either limit the API returns a 429 (`rate_limit_exceeded`
+        or `daily_search_quota_exceeded`). The `x-resend-daily-search-quota`
+        response header has the number of searches used today. Plain lists
+        don't count. For operators like `not` and `contains`, or for nested
+        AND/OR groups, use `POST /emails/search`.
       parameters:
         - $ref: '#/components/parameters/PaginationLimit'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
+        - name: query
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 256
+          description: >-
+            Free text. Matches emails whose sender or recipient address contains
+            the text, or whose subject or plain text body contains the words.
+            Only the plain text part of an email is searched, never the HTML.
+          example: 'order 4821'
+        - name: from
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            maxItems: 20
+            items:
+              type: string
+          description: >-
+            Comma-separated sender addresses. Each value is a full email address
+            or a domain starting with `@`, like `@acme.com`. Returns emails that
+            match any of them. Up to 20 values. To match part of an address, use
+            `POST /emails/search`.
+        - name: to
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            maxItems: 20
+            items:
+              type: string
+          description: >-
+            Comma-separated recipient addresses. Each value is a full email address
+            or a domain starting with `@`, like `@acme.com`. Returns emails that
+            match any of them. Up to 20 values. To match part of an address, use
+            `POST /emails/search`.
+        - name: cc
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            maxItems: 20
+            items:
+              type: string
+          description: >-
+            Comma-separated CC addresses. Each value is a full email address
+            or a domain starting with `@`, like `@acme.com`. Returns emails that
+            match any of them. Up to 20 values. To match part of an address, use
+            `POST /emails/search`.
+        - name: bcc
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            maxItems: 20
+            items:
+              type: string
+          description: >-
+            Comma-separated BCC addresses. Each value is a full email address
+            or a domain starting with `@`, like `@acme.com`. Returns emails that
+            match any of them. Up to 20 values. To match part of an address, use
+            `POST /emails/search`.
+        - name: subject
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 256
+          description: Matches emails whose subject contains these words.
+          example: 'invoice'
+        - name: last_event
+          in: query
+          required: false
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - bounced
+                - canceled
+                - clicked
+                - complained
+                - delivered
+                - delivery_delayed
+                - failed
+                - opened
+                - queued
+                - scheduled
+                - sent
+                - suppressed
+          description: Comma-separated statuses. Returns emails whose last event is any of them.
+          example:
+            - bounced
+            - complained
+        - name: api_key_id
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Returns emails sent with this API key.
+        - name: start_date
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >-
+            Matches emails created on or after this date. Accepts a date like
+            `2026-09-01` or an ISO 8601 timestamp, in UTC unless the timestamp
+            has an offset.
+          example: '2026-09-01'
+        - name: end_date
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >-
+            Matches emails created on or before this date. Same formats as
+            `start_date`. A date covers that whole day. An `end_date` before
+            `start_date` returns a 422 validation_error. A range entirely
+            outside your data retention also returns a 422.
+          example: '2026-09-30'
       responses:
         '200':
           description: OK
+          headers:
+            x-resend-daily-search-quota:
+              description: Searches used today by your team. Only sent on a search.
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListEmailsResponse'
+  /emails/search:
+    post:
+      operationId: emails/search
+      tags:
+        - Emails
+      summary: Search emails
+      description: >-
+        Searches sent emails with a filter tree, newest first. Use it for
+        operators that `GET /emails` doesn't have, like `neq`, `not_in`,
+        `contains` and `not`, or for nested AND/OR groups.
+
+
+        The search looks at the last 14 days unless you pass `start_date` and
+        `end_date`. Only the plain text part of an email is searched, never the
+        HTML. It shares limits with search on `GET /emails`: 2 requests per
+        second and 5,000 a day per team, with a 429 (`rate_limit_exceeded` or
+        `daily_search_quota_exceeded`) past either one. An invalid filter
+        returns a 422 validation_error that names the part of the tree that's
+        wrong, like `filter.rules[1].value`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchEmailsRequest'
+            example:
+              filter:
+                type: and
+                rules:
+                  - type: rule
+                    field: email.domain
+                    operator: eq
+                    value: acme.com
+                  - type: rule
+                    field: email.subject
+                    operator: contains
+                    value: invoice
+                  - type: not
+                    rule:
+                      type: rule
+                      field: email.to
+                      operator: in
+                      value:
+                        - test@acme.com
+                        - qa@acme.com
+                  - type: rule
+                    field: email.last_event
+                    operator: in
+                    value:
+                      - bounced
+                      - complained
+              limit: 20
+      responses:
+        '200':
+          description: OK
+          headers:
+            x-resend-daily-search-quota:
+              description: Searches used today by your team.
+              schema:
+                type: integer
           content:
             application/json:
               schema:
@@ -4673,6 +4891,135 @@ components:
           description: Array containing email information.
           items:
             $ref: '#/components/schemas/Email'
+    SearchEmailsRequest:
+      type: object
+      required:
+        - filter
+      properties:
+        filter:
+          $ref: '#/components/schemas/EmailSearchFilter'
+        start_date:
+          type: string
+          description: >-
+            Matches emails created on or after this date. Accepts a date like
+            `2026-09-01` or an ISO 8601 timestamp, in UTC unless the timestamp
+            has an offset.
+          example: '2026-09-01'
+        end_date:
+          type: string
+          description: >-
+            Matches emails created on or before this date. Same formats as
+            `start_date`. A date covers that whole day.
+          example: '2026-09-30'
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: Number of emails to return.
+        after:
+          type: string
+          description: Return emails after this email ID. Cannot be used with `before`.
+        before:
+          type: string
+          description: Return emails before this email ID. Cannot be used with `after`.
+    EmailSearchFilter:
+      description: >-
+        A rule, or a group of rules. Groups nest up to 3 levels deep, and a
+        filter has at most 15 rules and 50 values in all. A rule on
+        `email.last_event` can only be a direct rule of the top-level `and`
+        group, or the whole filter.
+      oneOf:
+        - $ref: '#/components/schemas/EmailSearchRule'
+        - $ref: '#/components/schemas/EmailSearchGroup'
+        - $ref: '#/components/schemas/EmailSearchNot'
+      discriminator:
+        propertyName: type
+        mapping:
+          rule: '#/components/schemas/EmailSearchRule'
+          and: '#/components/schemas/EmailSearchGroup'
+          or: '#/components/schemas/EmailSearchGroup'
+          not: '#/components/schemas/EmailSearchNot'
+    EmailSearchRule:
+      type: object
+      required:
+        - type
+        - field
+        - operator
+        - value
+      properties:
+        type:
+          type: string
+          enum:
+            - rule
+        field:
+          type: string
+          enum:
+            - email.from
+            - email.to
+            - email.domain
+            - email.subject
+            - email.api_key_id
+            - email.last_event
+          description: >-
+            The field to match. `email.from` and `email.to` take
+            `eq`, `neq`, `in`, `not_in` and `contains`. `email.domain` takes
+            `eq`, `neq`, `in` and `not_in`. `email.subject` takes only
+            `contains`. `email.api_key_id` takes `eq`, `neq` and `in`.
+            `email.last_event` takes `eq`, `neq`, `in` and `not_in`.
+        operator:
+          type: string
+          enum:
+            - eq
+            - neq
+            - in
+            - not_in
+            - contains
+          description: >-
+            `in` and `not_in` take a list of up to 20 values, and the others
+            take one value. With `eq`, `neq`, `in` and `not_in`, an address
+            value is a full email address or a domain starting with `@`.
+            `contains` matches part of an address, at least 3 characters, or
+            words in the subject.
+        value:
+          oneOf:
+            - type: string
+              maxLength: 256
+            - type: array
+              minItems: 1
+              maxItems: 20
+              items:
+                type: string
+                maxLength: 256
+          example: acme.com
+    EmailSearchGroup:
+      type: object
+      required:
+        - type
+        - rules
+      properties:
+        type:
+          type: string
+          enum:
+            - and
+            - or
+          description: '`and` matches emails that pass every rule, `or` emails that pass any.'
+        rules:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/EmailSearchFilter'
+    EmailSearchNot:
+      type: object
+      required:
+        - type
+        - rule
+      properties:
+        type:
+          type: string
+          enum:
+            - not
+        rule:
+          $ref: '#/components/schemas/EmailSearchFilter'
     GetEmailsMetricsResponse:
       type: object
       properties:
