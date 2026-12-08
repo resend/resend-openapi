@@ -7718,7 +7718,7 @@ components:
             - **contact_update**: `{ first_name?: string|object, last_name?: string|object, unsubscribed?: boolean|object, properties?: object }`
             - **contact_delete**: `{}`
             - **add_to_segment**: `{ segment_id: string }`
-            - **policy**: `{ skip: "never" | "always" }` or `{ skip: "for", duration: string }`. Skips repeat entries: while a contact is inside this automation's window, new events for them start no run. `never` lets every event in. `for` lets a contact back in once `duration` has passed since they last entered (between `"1 hour"` and `"90 days"`). `always` lets each contact in once, until they go 6 months without triggering the automation. An automation can have at most one `policy` step, it must come right after the trigger, and the trigger must connect only to it. Leaving the step out behaves like `never`.
+            - **policy**: `{ skip: "never" | "always" }` or `{ skip: "for", duration: string }`. Stops a contact from re-entering: `for` blocks them for `duration` after they enter (`"1 hour"` to `"90 days"`), `always` until they go 6 months without triggering it. At most one per automation, placed right after the trigger, which must connect only to it.
     AutomationStepResponse:
       type: object
       description: A step as returned when retrieving an automation.
