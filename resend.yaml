@@ -7067,6 +7067,9 @@ components:
           example: true
     ResourceInUseError:
       type: object
+      description: >-
+        Returned when a resource can't be changed or deleted because other
+        resources still use it.
       properties:
         statusCode:
           type: integer
@@ -7080,13 +7083,14 @@ components:
         message:
           type: string
           description: >-
-            Lists the IDs of the automations that use the resource, grouped by
-            status, and says what to do for each status. Shows up to 5 IDs per
-            status. The full list is in `used_by`.
+            Explains why the request was rejected and what to do about the
+            resources that still use this one. The message may shorten long
+            lists. The full list is in `used_by`.
           example: "This template can't be deleted because published automations still send it. Enabled: 5262504e-8ed7-4fac-bd16-0d4be94bc9f2. Remove the template from its send steps or stop it."
         used_by:
           type: array
-          description: Every resource that still uses this one.
+          description: >-
+            Every resource that still uses this one and blocks the request.
           items:
             type: object
             properties:
@@ -7094,21 +7098,21 @@ components:
                 type: string
                 enum:
                   - automation
-                description: Type of the resource that uses this one.
+                description: The type of the resource that uses this one.
               id:
                 type: string
-                description: The ID of the automation.
+                description: The ID of the resource that uses this one.
                 example: 5262504e-8ed7-4fac-bd16-0d4be94bc9f2
               name:
                 type: string
-                description: The name of the automation.
+                description: The name of the resource that uses this one.
                 example: Welcome series
               status:
                 type: string
                 enum:
                   - enabled
                   - draining
-                description: The current status of the automation.
+                description: The current status of the resource that uses this one.
     PublishTemplateResponseSuccess:
       type: object
       properties:
