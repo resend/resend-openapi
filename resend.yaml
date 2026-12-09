@@ -2310,7 +2310,10 @@ paths:
               - enabled
               - disabled
               - draining
-          description: Filter automations by status.
+          description: |
+            Filter automations by status. `draining` automations were stopped
+            while runs were in progress: no new runs start, and they become
+            `disabled` when their last run ends.
         - $ref: '#/components/parameters/PaginationLimit'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
@@ -7891,7 +7894,10 @@ components:
             - enabled
             - disabled
             - draining
-          description: The current status of the automation.
+          description: |
+            The current status of the automation. `draining` means the automation
+            was stopped while runs were in progress: no new runs start, and the
+            running ones finish. It becomes `disabled` when its last run ends.
         created_at:
           type: string
           description: The date and time the automation was created.
@@ -7925,7 +7931,10 @@ components:
             - enabled
             - disabled
             - draining
-          description: The current status of the automation.
+          description: |
+            The current status of the automation. `draining` means the automation
+            was stopped while runs were in progress: no new runs start, and the
+            running ones finish. It becomes `disabled` when its last run ends.
         created_at:
           type: string
           description: The date and time the automation was created.
