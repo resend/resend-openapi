@@ -8101,7 +8101,7 @@ components:
           description: The current status of the automation run. `cancelled` runs were stopped on purpose, `skipped` runs ended on their own.
         status_reason:
           type: string
-          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.
+          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs. New values may be added over time, so clients should not treat an unknown value as an error.
           example: missing_variable
         started_at:
           type: [string, "null"]
@@ -8138,7 +8138,7 @@ components:
           description: The current status of the automation run. `cancelled` runs were stopped on purpose, `skipped` runs ended on their own.
         status_reason:
           type: string
-          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.
+          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs. New values may be added over time, so clients should not treat an unknown value as an error.
           example: missing_variable
         started_at:
           type: [string, "null"]

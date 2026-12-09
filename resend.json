@@ -11895,7 +11895,7 @@
           },
           "status_reason": {
             "type": "string",
-            "description": "The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.",
+            "description": "The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs. New values may be added over time, so clients should not treat an unknown value as an error.",
             "example": "missing_variable"
           },
           "started_at": {
@@ -11949,7 +11949,7 @@
           },
           "status_reason": {
             "type": "string",
-            "description": "The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.",
+            "description": "The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs. New values may be added over time, so clients should not treat an unknown value as an error.",
             "example": "missing_variable"
           },
           "started_at": {
