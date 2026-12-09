@@ -1550,6 +1550,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "The template is still sent by the published version of an enabled or draining automation. Nothing is deleted. `used_by` lists every automation that blocks the delete.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceInUseError"
+                }
+              }
+            }
           }
         }
       }
@@ -3629,7 +3639,8 @@
               "type": "string",
               "enum": [
                 "enabled",
-                "disabled"
+                "disabled",
+                "draining"
               ]
             },
             "description": "Filter automations by status."
@@ -4033,6 +4044,19 @@
           "Events"
         ],
         "summary": "Send an event",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "A unique key for the request, so the event starts Automation runs only once. Keys are scoped to the event name and the contact (`contact_id` or `email`, compared case-insensitively), so the same key with another event or contact is a separate request, and the same contact sent once by `contact_id` and once by `email` counts as two requests. A retry with the same key within 24 hours returns the first successful response, with the `idempotent-replayed: true` header, and starts no runs, even if the `payload` changed. A failed request is not stored, so it can be retried with the same key. Reusing the key while the first request is still running returns a 409. An empty key, or one longer than 256 characters, returns a 400 `invalid_idempotency_key`. [Learn more](https://resend.com/docs/dashboard/automations/trigger#avoid-duplicate-runs)"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -10463,6 +10487,61 @@
           }
         }
       },
+      "ResourceInUseError": {
+        "type": "object",
+        "description": "Returned when a resource can't be changed or deleted because other resources still use it.",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "description": "The HTTP status code.",
+            "example": 409
+          },
+          "name": {
+            "type": "string",
+            "enum": [
+              "resource_in_use"
+            ],
+            "description": "The error name."
+          },
+          "message": {
+            "type": "string",
+            "description": "Explains why the request was rejected and what to do about the resources that still use this one. The message may shorten long lists. The full list is in `used_by`.",
+            "example": "This template can't be deleted because published automations still send it. Enabled: 5262504e-8ed7-4fac-bd16-0d4be94bc9f2. Remove the template from its send steps or stop it."
+          },
+          "used_by": {
+            "type": "array",
+            "description": "Every resource that still uses this one and blocks the request.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "object": {
+                  "type": "string",
+                  "description": "The type of the resource that uses this one.",
+                  "example": "automation"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "The ID of the resource that uses this one.",
+                  "example": "5262504e-8ed7-4fac-bd16-0d4be94bc9f2"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name of the resource that uses this one.",
+                  "example": "Welcome series"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "enabled",
+                    "draining"
+                  ],
+                  "description": "The current status of the resource that uses this one."
+                }
+              }
+            }
+          }
+        }
+      },
       "PublishTemplateResponseSuccess": {
         "type": "object",
         "properties": {
@@ -11523,7 +11602,8 @@
             "type": "string",
             "enum": [
               "enabled",
-              "disabled"
+              "disabled",
+              "draining"
             ],
             "description": "The current status of the automation."
           },
@@ -11568,7 +11648,8 @@
             "type": "string",
             "enum": [
               "enabled",
-              "disabled"
+              "disabled",
+              "draining"
             ],
             "description": "The current status of the automation."
           },
