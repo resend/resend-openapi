@@ -579,7 +579,7 @@ paths:
         - Domains
       summary: Retrieve a list of domains
       parameters:
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -815,7 +815,7 @@ paths:
         - API Keys
       summary: Retrieve a list of API keys
       parameters:
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1080,7 +1080,7 @@ paths:
       deprecated: true
       description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
       parameters:
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1148,7 +1148,7 @@ paths:
           schema:
             type: string
           description: The Audience ID.
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1459,7 +1459,7 @@ paths:
         - Broadcasts
       summary: Retrieve a list of broadcasts
       parameters:
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1969,7 +1969,7 @@ paths:
         - Segments
       summary: Retrieve a list of segments
       parameters:
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -2056,7 +2056,7 @@ paths:
             type: string
             format: uuid
           description: The Segment ID.
-        - $ref: '#/components/parameters/PaginationLimitRequiredSoon'
+        - $ref: '#/components/parameters/PaginationLimitDefaultAll'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -4561,7 +4561,7 @@ components:
         maximum: 100
         default: 10
       description: Number of items to return. Defaults to 10.
-    PaginationLimitRequiredSoon:
+    PaginationLimitDefaultAll:
       in: query
       name: limit
       required: false
@@ -4570,10 +4570,11 @@ components:
         minimum: 1
         maximum: 100
       description: >-
-        Number of items to return. Required from March 9, 2027: requests
-        without `limit` will return a `422 validation_error`. Until then, a
-        request without `limit` returns all items in a single response, and
-        `after` and `before` only take effect together with `limit`. See
+        Number of items to return. Until March 9, 2027, a request without
+        `limit` returns all items in a single response, and `after` and
+        `before` only take effect together with `limit`. From March 9, 2027,
+        a request without `limit` returns the first 100 items; check
+        `has_more` and pass `after` to get the rest. See
         https://resend.com/docs/api-reference/pagination
     PaginationAfter:
       in: query
