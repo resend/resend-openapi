@@ -196,6 +196,16 @@ paths:
             type: string
             maxLength: 256
           description: A unique identifier for the request to ensure emails are only sent once. [Learn more](https://resend.com/docs/dashboard/emails/idempotency-keys)
+        - in: header
+          name: x-batch-validation
+          required: false
+          schema:
+            type: string
+            enum:
+              - strict
+              - permissive
+            default: strict
+          description: '`strict` rejects the whole batch when any email is invalid. `permissive` sends the valid emails and lists the rejected ones in `errors`.'
       requestBody:
         content:
           application/json:
@@ -4894,6 +4904,18 @@ components:
               id:
                 type: string
                 description: The ID of the sent email.
+        errors:
+          type: array
+          description: The emails rejected in `permissive` batch validation mode.
+          items:
+            type: object
+            properties:
+              index:
+                type: integer
+                description: The position of the rejected email in the request.
+              message:
+                type: string
+                description: Why the email was rejected.
     DomainCapabilities:
       type: object
       description: Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
