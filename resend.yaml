@@ -6841,6 +6841,14 @@ components:
                 example: 30
     RetrievedAttachment:
       type: object
+      required:
+        - object
+        - id
+        - content_type
+        - content_disposition
+        - size
+        - download_url
+        - expires_at
       properties:
         object:
           type: string
@@ -6852,8 +6860,8 @@ components:
           description: The ID of the attachment.
           example: '660e8400-e29b-41d4-a716-446655440000'
         filename:
-          type: [string, "null"]
-          description: The filename of the attachment.
+          type: string
+          description: The filename of the attachment. Absent when the attachment has no filename.
           example: 'document.pdf'
         content_type:
           type: string
@@ -6861,14 +6869,13 @@ components:
           example: 'application/pdf'
         content_id:
           type: string
-          description: The content ID for inline attachments.
+          description: The content ID for inline attachments. Absent when the attachment has no content ID.
           example: 'img001'
         content_disposition:
-          type: [string, "null"]
+          type: string
           enum:
             - inline
             - attachment
-            - null
           description: How the attachment should be displayed.
           example: 'attachment'
         download_url:
@@ -6886,6 +6893,10 @@ components:
           example: 2048
     ListAttachmentsResponse:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -6900,6 +6911,13 @@ components:
           description: Array containing attachment information.
           items:
             type: object
+            required:
+              - id
+              - content_type
+              - content_disposition
+              - size
+              - download_url
+              - expires_at
             properties:
               id:
                 type: string
@@ -6907,8 +6925,8 @@ components:
                 description: The ID of the attachment.
                 example: '660e8400-e29b-41d4-a716-446655440000'
               filename:
-                type: [string, "null"]
-                description: The filename of the attachment.
+                type: string
+                description: The filename of the attachment. Absent when the attachment has no filename.
                 example: 'document.pdf'
               content_type:
                 type: string
@@ -6916,14 +6934,13 @@ components:
                 example: 'application/pdf'
               content_id:
                 type: string
-                description: The content ID for inline attachments.
+                description: The content ID for inline attachments. Absent when the attachment has no content ID.
                 example: 'img001'
               content_disposition:
-                type: [string, "null"]
+                type: string
                 enum:
                   - inline
                   - attachment
-                  - null
                 description: How the attachment should be displayed.
                 example: 'attachment'
               download_url:
@@ -6941,6 +6958,25 @@ components:
                 example: 2048
     GetReceivedEmailResponse:
       type: object
+      required:
+        - object
+        - id
+        - to
+        - from
+        - subject
+        - message_id
+        - bcc
+        - cc
+        - reply_to
+        - received_for
+        - authentication
+        - raw
+        - html
+        - html_format
+        - text
+        - headers
+        - created_at
+        - attachments
       properties:
         object:
           type: string
@@ -6995,6 +7031,10 @@ components:
           example: ['forwarded@example.com']
         authentication:
           type: [object, "null"]
+          required:
+            - spf
+            - dkim
+            - dmarc
           description: The SPF, DKIM and DMARC verdicts for the email, or null for emails received before verdicts were recorded.
           properties:
             spf:
@@ -7029,6 +7069,9 @@ components:
               description: The DMARC verdict.
         raw:
           type: [object, "null"]
+          required:
+            - download_url
+            - expires_at
           description: A signed link to download the raw message, or null when the raw message is not available.
           properties:
             download_url:
@@ -7069,6 +7112,13 @@ components:
           description: Array of attachments.
           items:
             type: object
+            required:
+              - id
+              - filename
+              - content_type
+              - content_id
+              - content_disposition
+              - size
             properties:
               id:
                 type: string
@@ -7095,6 +7145,10 @@ components:
                 description: Size of the attachment in bytes.
     ListReceivedEmailsResponse:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -7109,6 +7163,17 @@ components:
           description: Array containing received email information.
           items:
             type: object
+            required:
+              - id
+              - to
+              - from
+              - subject
+              - message_id
+              - bcc
+              - cc
+              - reply_to
+              - created_at
+              - attachments
             properties:
               id:
                 type: string
@@ -7158,6 +7223,13 @@ components:
                 description: Array of attachments for this email.
                 items:
                   type: object
+                  required:
+                    - id
+                    - filename
+                    - content_type
+                    - content_id
+                    - content_disposition
+                    - size
                   properties:
                     id:
                       type: string
