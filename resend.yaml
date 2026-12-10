@@ -2177,7 +2177,7 @@ paths:
             type: string
           description: The Segment ID.
       responses:
-        '200':
+        '201':
           description: OK
           content:
             application/json:
