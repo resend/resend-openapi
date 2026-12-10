@@ -540,6 +540,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListReceivedEmailsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "The `after` or `before` cursor names an email that does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}:
     get:
       operationId: emails/get-receiving
@@ -575,6 +592,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetReceivedEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`email_above_quota` when the email arrived while the team was over its plan's quota."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/EmailAboveQuotaError'
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    email_above_quota: '#/components/schemas/EmailAboveQuotaError'
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No received email with this ID, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}/attachments:
     get:
       operationId: emails/list-receiving-attachments
@@ -616,6 +665,49 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAttachmentsResponse'
+        '400':
+          description: "`invalid_parameter` when the email stores its attachments in an old format that has no signed URLs."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidParameterError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_parameter: '#/components/schemas/InvalidParameterError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`email_above_quota` when the email arrived while the team was over its plan's quota."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/EmailAboveQuotaError'
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    email_above_quota: '#/components/schemas/EmailAboveQuotaError'
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No received email with this ID, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}/attachments/{attachment_id}:
     get:
       operationId: emails/get-receiving-attachment
@@ -644,6 +736,49 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RetrievedAttachment'
+        '400':
+          description: "`invalid_parameter` when the email stores its attachments in an old format that has no signed URLs."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidParameterError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_parameter: '#/components/schemas/InvalidParameterError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`email_above_quota` when the email arrived while the team was over its plan's quota."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/EmailAboveQuotaError'
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    email_above_quota: '#/components/schemas/EmailAboveQuotaError'
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No received email or attachment with this ID, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/metrics:
     get:
       operationId: emails/metrics
@@ -7920,6 +8055,27 @@ components:
           type: string
           description: A human-readable explanation. The text varies by cause.
           example: "You have reached your daily email sending quota."
+    EmailAboveQuotaError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to increase your quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - email_above_quota
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You can't retrieve this email's content because it was above quota when received."
     InvalidAttachmentError:
       type: object
       description: "Each attachment needs a `content` or a `path`."
@@ -7983,6 +8139,27 @@ components:
           type: string
           description: A human-readable explanation. The text varies by cause.
           example: "This idempotency key has been used with this HTTP method and endpoint within the last 24 hours, but the request body was modified and doesn't match the original request."
+    InvalidParameterError:
+      type: object
+      description: "Check the value and make sure it's valid."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - invalid_parameter
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Signed URLs are not supported for unified attachments"
     InvalidPermissionError:
       type: object
       description: "Request an access token that includes the scopes required by this endpoint."
