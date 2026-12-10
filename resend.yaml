@@ -368,6 +368,20 @@ paths:
             type: string
             format: uuid
           description: The ID of the received email.
+        - name: html_format
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - data_uri
+              - cid
+            default: data_uri
+          description: >-
+            How inline images appear in `html`. `data_uri` embeds them as base64
+            `data:` URIs. `cid` keeps the `cid:` references, which match the
+            `content_id` of the attachments. Check `html_format` in the response
+            for the form the API returned.
       responses:
         '200':
           description: OK
@@ -6546,7 +6560,7 @@ components:
                 description: The sender email address.
                 example: 'sender@example.com'
               subject:
-                type: [string, "null"]
+                type: string
                 description: The email subject.
                 example: 'Hello World'
               message_id:
