@@ -6004,10 +6004,6 @@ components:
                 type: [string, "null"]
                 description: Timestamp indicating when the broadcast was sent.
                 example: "2023-10-06 22:59:55.977+00"
-              topic_id:
-                type: string
-                description: The topic ID that the broadcast is scoped to.
-                example: b6d24b8e-af0b-4c3c-be0c-359bbd97381e
     GetBroadcastResponseSuccess:
       type: object
       properties:
@@ -6928,15 +6924,8 @@ components:
           description: The type of the variable.
           enum: [string, number, boolean, object, list]
         fallback_value:
-          description: The fallback value of the variable.
-          oneOf:
-            - type: string
-            - type: number
-            - type: boolean
-            - type: object
-            - type: array
-              items: {}
-            - type: 'null'
+          type: [string, "null"]
+          description: The fallback value of the variable. The API returns it as a string, whatever the variable type.
         created_at:
           type: string
           description: Timestamp indicating when the variable was created.
@@ -7055,7 +7044,7 @@ components:
           description: Timestamp indicating when the template was last updated.
           example: '2023-10-06 23:47:56.678+00'
         alias:
-          type: [string, "null"]
+          type: string
           description: The alias of the template.
     CreateTemplateRequest:
       type: object
