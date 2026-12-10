@@ -7567,7 +7567,7 @@ components:
           description: The ID of the contact.
         audienceId:
           type: string
-          description: The ID of the segment. The field keeps its audience name on the wire.
+          description: The ID of the segment.
     ListContactSegmentsResponseSuccess:
       type: object
       properties:
@@ -7606,7 +7606,7 @@ components:
           description: The ID of the contact.
         audienceId:
           type: string
-          description: The ID of the segment. The field keeps its audience name on the wire.
+          description: The ID of the segment.
         deleted:
           type: boolean
           description: Indicates whether the contact was successfully removed from the segment.
