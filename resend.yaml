@@ -75,6 +75,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '408':
+          $ref: '#/components/responses/RequestTimeout'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: emails/list
       tags:
@@ -91,6 +111,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListEmailsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}:
     get:
       operationId: emails/get
@@ -111,6 +147,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Email'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: emails/update
       tags:
@@ -136,6 +188,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/cancel:
     post:
       operationId: emails/cancel
@@ -156,6 +224,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/share:
     post:
       operationId: emails/share
@@ -182,6 +266,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ShareEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/batch:
     post:
       operationId: emails/send-batch
@@ -210,6 +310,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateBatchEmailsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '408':
+          $ref: '#/components/responses/RequestTimeout'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/attachments:
     get:
       operationId: emails/list-attachments
@@ -251,6 +371,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAttachmentsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/attachments/{attachment_id}:
     get:
       operationId: emails/get-attachment
@@ -279,6 +415,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RetrievedAttachment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving:
     get:
       operationId: emails/list-receiving
@@ -354,6 +506,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListReceivedEmailsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}:
     get:
       operationId: emails/get-receiving
@@ -389,6 +557,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetReceivedEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}/attachments:
     get:
       operationId: emails/list-receiving-attachments
@@ -430,6 +614,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAttachmentsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}/attachments/{attachment_id}:
     get:
       operationId: emails/get-receiving-attachment
@@ -458,6 +658,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RetrievedAttachment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/metrics:
     get:
       operationId: emails/metrics
@@ -575,6 +791,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetEmailsMetricsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains:
     post:
       operationId: domains/create
@@ -593,6 +823,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateDomainResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: domains/list
       tags:
@@ -609,6 +853,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListDomainsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains/{domain_id}:
     get:
       operationId: domains/get
@@ -629,6 +889,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domain'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: domains/update
       tags:
@@ -653,6 +929,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateDomainResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: domains/remove
       tags:
@@ -672,6 +966,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteDomainResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          $ref: '#/components/responses/UnavailableForLegalReasons'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains/{domain_id}/verify:
     post:
       operationId: domains/verify
@@ -698,6 +1010,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/VerifyDomainResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains/{domain_id}/forge:
     post:
       operationId: domains/enable-forge
@@ -734,6 +1064,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domain'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains/claim:
     post:
       operationId: domains/create-claim
@@ -764,6 +1112,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DomainClaim'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains/{domain_id}/claim:
     get:
       operationId: domains/get-claim
@@ -785,6 +1147,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DomainClaim'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains/{domain_id}/claim/verify:
     post:
       operationId: domains/verify-claim
@@ -811,6 +1189,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DomainClaim'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /api-keys:
     post:
       operationId: api-keys/create
@@ -829,6 +1223,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateApiKeyResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: api-keys/list
       tags:
@@ -845,6 +1255,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListApiKeysResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /api-keys/{api_key_id}:
     patch:
       operationId: api-keys/update
@@ -870,6 +1296,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateApiKeyResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: api-keys/remove
       tags:
@@ -889,6 +1331,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteApiKeyResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /oauth/grants:
     get:
       operationId: oauth/list-grants
@@ -906,6 +1364,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListOAuthGrantsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /oauth/grants/{oauth_grant_id}:
     delete:
       operationId: oauth/revoke-grant
@@ -926,6 +1400,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RevokeOAuthGrantResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /templates:
     post:
       operationId: templates/create
@@ -944,6 +1434,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateTemplateResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: templates/list
       tags:
@@ -960,6 +1464,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListTemplatesResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /templates/{id}:
     get:
       operationId: templates/get
@@ -980,6 +1500,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Template'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: templates/update
       tags:
@@ -1004,6 +1540,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateTemplateResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: templates/remove
       tags:
@@ -1032,6 +1584,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ResourceInUseError'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /templates/{id}/publish:
     post:
       operationId: templates/publish
@@ -1052,6 +1620,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PublishTemplateResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /templates/{id}/duplicate:
     post:
       operationId: templates/duplicate
@@ -1072,6 +1656,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DuplicateTemplateResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /audiences:
     post:
       operationId: audiences/create
@@ -1092,6 +1692,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateAudienceResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: audiences/list
       tags:
@@ -1106,6 +1720,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAudiencesResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /audiences/{id}:
     delete:
       operationId: audiences/remove
@@ -1128,6 +1758,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveAudienceResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: audiences/get
       tags:
@@ -1149,6 +1795,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetAudienceResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts:
     post:
       operationId: contacts/create
@@ -1167,6 +1829,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateContactResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: contacts/list
       tags:
@@ -1183,6 +1859,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListContactsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts/imports:
     post:
       operationId: contacts/create-import
@@ -1202,6 +1894,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateContactImportResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          $ref: '#/components/responses/UnavailableForLegalReasons'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: contacts/list-imports
       tags:
@@ -1229,6 +1941,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListContactImportsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts/imports/{id}:
     get:
       operationId: contacts/get-import
@@ -1250,6 +1978,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetContactImportResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts/{id}:
     get:
       operationId: contacts/get
@@ -1270,6 +2014,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetContactResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: contacts/update
       tags:
@@ -1294,6 +2054,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateContactResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: contacts/remove
       tags:
@@ -1313,6 +2091,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveContactResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts:
     post:
       operationId: broadcasts/create
@@ -1331,6 +2125,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          $ref: '#/components/responses/UnavailableForLegalReasons'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: broadcasts/list
       tags:
@@ -1347,6 +2159,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListBroadcastsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}:
     delete:
       operationId: broadcasts/remove
@@ -1367,6 +2195,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: broadcasts/get
       tags:
@@ -1386,6 +2230,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: broadcasts/update
       tags:
@@ -1410,6 +2270,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          $ref: '#/components/responses/UnavailableForLegalReasons'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/send:
     post:
       operationId: broadcasts/send
@@ -1435,6 +2313,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          $ref: '#/components/responses/UnavailableForLegalReasons'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/cancel:
     post:
       operationId: broadcasts/cancel
@@ -1460,6 +2356,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CancelBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/duplicate:
     post:
       operationId: broadcasts/duplicate
@@ -1486,6 +2398,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DuplicateBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/recipients:
     get:
       operationId: broadcasts/recipients
@@ -1544,6 +2472,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListBroadcastRecipientsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/clicked-links:
     get:
       operationId: broadcasts/list-clicked-links
@@ -1568,6 +2512,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListBroadcastClickedLinksResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks:
     post:
       operationId: webhooks/create
@@ -1586,6 +2546,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateWebhookResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: webhooks/list
       tags:
@@ -1619,6 +2597,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListWebhooksResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks/{webhook_id}:
     get:
       operationId: webhooks/get
@@ -1640,6 +2634,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetWebhookResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: webhooks/update
       tags:
@@ -1665,6 +2677,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateWebhookResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: webhooks/remove
       tags:
@@ -1685,6 +2715,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteWebhookResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks/{webhook_id}/signing-secret/rotate:
     post:
       operationId: webhooks/rotate-signing-secret
@@ -1712,6 +2760,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RotateWebhookSigningSecretResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks/{webhook_id}/events:
     get:
       operationId: webhooks/list-events
@@ -1735,6 +2801,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListWebhookEventsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks/{webhook_id}/events/{event_id}:
     get:
       operationId: webhooks/get-event
@@ -1762,6 +2846,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetWebhookEventResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks/{webhook_id}/events/{event_id}/replay:
     post:
       operationId: webhooks/replay-event
@@ -1794,6 +2896,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReplayWebhookEventResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks/{webhook_id}/events/{event_id}/attempts:
     get:
       operationId: webhooks/list-event-attempts
@@ -1823,6 +2943,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListWebhookEventAttemptsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /segments:
     post:
       operationId: segments/create
@@ -1841,6 +2979,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateSegmentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: segments/list
       tags:
@@ -1857,6 +3009,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListSegmentsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /segments/{id}:
     get:
       operationId: segments/get
@@ -1877,6 +3045,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetSegmentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: segments/update
       tags:
@@ -1901,6 +3085,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateSegmentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: segments/remove
       tags:
@@ -1920,6 +3120,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveSegmentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /segments/{id}/contacts:
     get:
       operationId: segments/list-contacts
@@ -1944,6 +3160,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListContactsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /topics:
     post:
       operationId: topics/create
@@ -1962,6 +3194,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateTopicResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: topics/list
       tags:
@@ -1978,6 +3224,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListTopicsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /topics/{id}:
     get:
       operationId: topics/get
@@ -1998,6 +3260,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetTopicResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: topics/update
       tags:
@@ -2022,6 +3300,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateTopicResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: topics/remove
       tags:
@@ -2041,6 +3335,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveTopicResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contact-properties:
     post:
       operationId: contact-properties/create
@@ -2059,6 +3369,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateContactPropertyResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: contact-properties/list
       tags:
@@ -2075,6 +3401,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListContactPropertiesResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contact-properties/{id}:
     get:
       operationId: contact-properties/get
@@ -2095,6 +3437,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetContactPropertyResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: contact-properties/update
       tags:
@@ -2119,6 +3477,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateContactPropertyResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: contact-properties/remove
       tags:
@@ -2138,6 +3512,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveContactPropertyResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts/{contact_id}/segments:
     get:
       operationId: contacts/list-segments
@@ -2161,6 +3551,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListContactSegmentsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts/{contact_id}/segments/{segment_id}:
     post:
       operationId: contacts/add-segment
@@ -2187,6 +3593,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AddContactToSegmentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: contacts/remove-segment
       tags:
@@ -2212,6 +3634,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveContactFromSegmentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /contacts/{contact_id}/topics:
     get:
       operationId: contacts/list-topics
@@ -2235,6 +3673,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetContactTopicsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: contacts/update-topics
       tags:
@@ -2259,6 +3713,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateContactTopicsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /logs:
     get:
       operationId: logs/list
@@ -2276,6 +3746,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListLogsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /logs/{log_id}:
     get:
       operationId: logs/get
@@ -2297,6 +3783,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Log'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations:
     post:
       operationId: automations/create
@@ -2315,6 +3817,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateAutomationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: automations/list
       tags:
@@ -2341,6 +3857,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAutomationsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations/{automation_id}:
     get:
       operationId: automations/get
@@ -2362,6 +3894,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Automation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: automations/update
       tags:
@@ -2387,6 +3935,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PatchAutomationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: automations/remove
       tags:
@@ -2407,6 +3971,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteAutomationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations/{automation_id}/duplicate:
     post:
       operationId: automations/duplicate
@@ -2428,6 +4008,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DuplicateAutomationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations/{automation_id}/stop:
     post:
       operationId: automations/stop
@@ -2449,6 +4045,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StopAutomationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations/{automation_id}/runs:
     get:
       operationId: automations/list-runs
@@ -2479,6 +4091,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAutomationRunsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations/{automation_id}/runs/{run_id}:
     get:
       operationId: automations/get-run
@@ -2507,6 +4135,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AutomationRun'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /automations/{automation_id}/runs/{run_id}/cancel:
     post:
       operationId: automations/cancel-run
@@ -2536,6 +4180,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CancelAutomationRunResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /events:
     post:
       operationId: events/create
@@ -2554,6 +4214,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateEventResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: events/list
       tags:
@@ -2570,6 +4246,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListEventsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /events/send:
     post:
       operationId: events/send
@@ -2598,6 +4290,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendEventResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /events/{identifier}:
     get:
       operationId: events/get
@@ -2618,6 +4328,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Event'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: events/update
       tags:
@@ -2642,6 +4368,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateEventResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: events/remove
       tags:
@@ -2661,6 +4403,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveEventResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /suppressions:
     post:
       operationId: suppressions/add
@@ -2680,6 +4438,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateSuppressionResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: suppressions/list
       tags:
@@ -2706,6 +4478,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListSuppressionsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /suppressions/batch/add:
     post:
       operationId: suppressions/batch-add
@@ -2725,6 +4513,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BatchAddSuppressionsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /suppressions/batch/remove:
     post:
       operationId: suppressions/batch-remove
@@ -2744,6 +4546,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BatchRemoveSuppressionsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /suppressions/{suppression}:
     get:
       operationId: suppressions/get
@@ -2764,6 +4580,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetSuppressionResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: suppressions/remove
       tags:
@@ -2783,6 +4613,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveSuppressionResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /usage:
     get:
       operationId: usage/get
@@ -2797,6 +4641,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetUsageResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes:
     post:
       operationId: inboxes/create
@@ -2828,6 +4684,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateInboxResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          $ref: '#/components/responses/UnavailableForLegalReasons'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: inboxes/list
       tags:
@@ -2850,6 +4726,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListInboxesResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}:
     get:
       operationId: inboxes/get
@@ -2865,6 +4757,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetInboxResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: inboxes/update
       tags:
@@ -2889,6 +4797,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateInboxResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: inboxes/remove
       tags:
@@ -2906,6 +4830,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveInboxResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/agent:
     get:
       operationId: inboxes/get-agent
@@ -2925,6 +4865,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetInboxAgentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: inboxes/update-agent
       tags:
@@ -2948,6 +4904,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateInboxAgentResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/labels:
     get:
       operationId: inboxes/list-labels
@@ -2964,6 +4936,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListInboxLabelsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     post:
       operationId: inboxes/create-label
       tags:
@@ -2989,6 +4977,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateInboxLabelResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/labels/{label_id}:
     patch:
       operationId: inboxes/update-label
@@ -3020,6 +5024,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateInboxLabelResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: inboxes/remove-label
       tags:
@@ -3042,6 +5062,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveInboxLabelResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads:
     get:
       operationId: inboxes/list-threads
@@ -3118,6 +5154,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListInboxThreadsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/search:
     get:
       operationId: inboxes/search-threads
@@ -3291,6 +5343,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SearchInboxThreadsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}:
     get:
       operationId: inboxes/get-thread
@@ -3316,6 +5384,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetInboxThreadResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: inboxes/update-thread
       tags:
@@ -3352,6 +5436,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateInboxThreadResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: inboxes/remove-thread
       tags:
@@ -3377,6 +5477,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveInboxThreadResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}/labels:
     post:
       operationId: inboxes/add-thread-labels
@@ -3412,6 +5528,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AddInboxThreadLabelsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     put:
       operationId: inboxes/set-thread-labels
       tags:
@@ -3447,6 +5579,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SetInboxThreadLabelsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}/labels/{label_id}:
     delete:
       operationId: inboxes/remove-thread-label
@@ -3484,6 +5632,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveInboxThreadLabelResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}/emails:
     get:
       operationId: inboxes/list-thread-emails
@@ -3515,6 +5679,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListInboxThreadEmailsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}:
     get:
       operationId: inboxes/get-thread-email
@@ -3544,6 +5724,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetInboxThreadEmailResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/reply:
     post:
       operationId: inboxes/reply-thread-email
@@ -3597,6 +5793,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReplyInboxThreadEmailResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/forward:
     post:
       operationId: inboxes/forward-thread-email
@@ -3649,6 +5863,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ForwardInboxThreadEmailResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/drafts:
     get:
       operationId: inboxes/list-drafts
@@ -3673,6 +5905,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListInboxDraftsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     post:
       operationId: inboxes/create-draft
       tags:
@@ -3729,6 +5977,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateInboxDraftResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/drafts/{draft_id}:
     get:
       operationId: inboxes/get-draft
@@ -3751,6 +6017,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetInboxDraftResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: inboxes/update-draft
       tags:
@@ -3788,6 +6070,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateInboxDraftResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     delete:
       operationId: inboxes/remove-draft
       tags:
@@ -3812,6 +6112,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveInboxDraftResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /inboxes/{inbox_id}/drafts/{draft_id}/send:
     post:
       operationId: inboxes/send-draft
@@ -3857,6 +6175,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendInboxDraftResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
 webhooks:
   email.sent:
     post:
@@ -4455,6 +6791,166 @@ components:
         is case-insensitive and never falls back to the inbox `name`. An
         address that matches no inbox returns a 404.
       example: b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1
+  responses:
+    BadRequest:
+      description: "The request is malformed or the API key is invalid."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/InvalidIdempotencyKeyError'
+              - $ref: '#/components/schemas/InvalidParameterError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                invalid_idempotency_key: '#/components/schemas/InvalidIdempotencyKeyError'
+                invalid_parameter: '#/components/schemas/InvalidParameterError'
+                validation_error: '#/components/schemas/ValidationError'
+    Unauthorized:
+      description: "The request has no valid credentials, or the API key may not call this endpoint."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/MissingApiKeyError'
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                missing_api_key: '#/components/schemas/MissingApiKeyError'
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                validation_error: '#/components/schemas/ValidationError'
+    Forbidden:
+      description: "The credentials are valid but not allowed to perform this request."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/EmailAboveQuotaError'
+              - $ref: '#/components/schemas/InvalidPermissionError'
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/SuspendedApiKeyError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                email_above_quota: '#/components/schemas/EmailAboveQuotaError'
+                invalid_permission: '#/components/schemas/InvalidPermissionError'
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                validation_error: '#/components/schemas/ValidationError'
+    NotFound:
+      description: "The resource does not exist."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/NotFoundError'
+    RequestTimeout:
+      description: "The request took longer than the server allows."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/TimeoutError'
+    Conflict:
+      description: "The request conflicts with the current state of the resource or with another request."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ConcurrentIdempotentRequestsError'
+              - $ref: '#/components/schemas/ForgeNotEnabledError'
+              - $ref: '#/components/schemas/InvalidIdempotentRequestError'
+              - $ref: '#/components/schemas/InvalidParameterError'
+              - $ref: '#/components/schemas/ResourceInUseError'
+              - $ref: '#/components/schemas/ResourceLockedError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                concurrent_idempotent_requests: '#/components/schemas/ConcurrentIdempotentRequestsError'
+                forge_not_enabled: '#/components/schemas/ForgeNotEnabledError'
+                invalid_idempotent_request: '#/components/schemas/InvalidIdempotentRequestError'
+                invalid_parameter: '#/components/schemas/InvalidParameterError'
+                resource_in_use: '#/components/schemas/ResourceInUseError'
+                resource_locked: '#/components/schemas/ResourceLockedError'
+                validation_error: '#/components/schemas/ValidationError'
+    PayloadTooLarge:
+      description: "The uploaded file is larger than the endpoint allows."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/InvalidAttachmentError'
+    UnprocessableEntity:
+      description: "The request body, query, or path parameters failed validation."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ForgeUnavailableError'
+              - $ref: '#/components/schemas/InvalidAttachmentError'
+              - $ref: '#/components/schemas/InvalidParameterError'
+              - $ref: '#/components/schemas/InvalidPermissionError'
+              - $ref: '#/components/schemas/MissingRequiredFieldError'
+              - $ref: '#/components/schemas/MissingRequiredParameterError'
+              - $ref: '#/components/schemas/ReturnPathUnavailableError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                forge_unavailable: '#/components/schemas/ForgeUnavailableError'
+                invalid_attachment: '#/components/schemas/InvalidAttachmentError'
+                invalid_parameter: '#/components/schemas/InvalidParameterError'
+                invalid_permission: '#/components/schemas/InvalidPermissionError'
+                missing_required_field: '#/components/schemas/MissingRequiredFieldError'
+                missing_required_parameter: '#/components/schemas/MissingRequiredParameterError'
+                return_path_unavailable: '#/components/schemas/ReturnPathUnavailableError'
+                validation_error: '#/components/schemas/ValidationError'
+    TooManyRequests:
+      description: "A rate limit or quota was exceeded."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/DailyQuotaExceededError'
+              - $ref: '#/components/schemas/DailySearchQuotaExceededError'
+              - $ref: '#/components/schemas/MonthlyQuotaExceededError'
+              - $ref: '#/components/schemas/RateLimitExceededError'
+            discriminator:
+              propertyName: name
+              mapping:
+                daily_quota_exceeded: '#/components/schemas/DailyQuotaExceededError'
+                daily_search_quota_exceeded: '#/components/schemas/DailySearchQuotaExceededError'
+                monthly_quota_exceeded: '#/components/schemas/MonthlyQuotaExceededError'
+                rate_limit_exceeded: '#/components/schemas/RateLimitExceededError'
+    UnavailableForLegalReasons:
+      description: "The team is blocked pending investigation."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+    InternalServerError:
+      description: "An unexpected error occurred."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApplicationError'
+    ServiceUnavailable:
+      description: "The API or a dependency is temporarily unavailable."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ApplicationError'
+              - $ref: '#/components/schemas/DnsLookupFailedError'
+              - $ref: '#/components/schemas/ServiceUnavailableError'
+            discriminator:
+              propertyName: name
+              mapping:
+                application_error: '#/components/schemas/ApplicationError'
+                dns_lookup_failed: '#/components/schemas/DnsLookupFailedError'
+                service_unavailable: '#/components/schemas/ServiceUnavailableError'
   schemas:
     SendEmailRequest:
       type: object
@@ -7243,6 +9739,10 @@ components:
       description: >-
         Returned when a resource can't be changed or deleted because other
         resources still use it.
+      required:
+        - statusCode
+        - name
+        - message
       properties:
         statusCode:
           type: integer
@@ -7285,6 +9785,615 @@ components:
                   - enabled
                   - draining
                 description: The current status of the resource that uses this one.
+    ApplicationError:
+      type: object
+      description: "Try the request again later. If the error does not resolve, check our [status page](https://resend-status.com) for service updates."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 500
+            - 503
+          description: The HTTP status code.
+          example: 500
+        name:
+          type: string
+          enum:
+            - application_error
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "An unexpected error occurred."
+    ConcurrentIdempotentRequestsError:
+      type: object
+      description: "Try the request again later."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 409
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - concurrent_idempotent_requests
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "There is another request in progress with the same idempotency key."
+    DailyQuotaExceededError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to remove the daily quota limit or wait for the quota to reset at midnight UTC. Both sent and received emails count towards this quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 429
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - daily_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You have exceeded your daily email sending quota."
+    DailySearchQuotaExceededError:
+      type: object
+      description: "Wait for the quota to reset at midnight UTC. To get every email as it changes, use [webhooks](https://resend.com/docs/webhooks/introduction) instead of searching."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 429
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - daily_search_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You have reached your daily quota of search requests."
+    DnsLookupFailedError:
+      type: object
+      description: "Retry the request in a few seconds."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 503
+          description: The HTTP status code.
+          example: 503
+        name:
+          type: string
+          enum:
+            - dns_lookup_failed
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Could not check DNS for the requested host."
+    EmailAboveQuotaError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to increase your quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 403
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - email_above_quota
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You can't retrieve this email's content because it was above quota when received."
+    ForgeNotEnabledError:
+      type: object
+      description: "Call `POST /domains/{id}/forge` first."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 409
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - forge_not_enabled
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Forge is not enabled on this domain."
+    ForgeUnavailableError:
+      type: object
+      description: "The message names the reason: a dedicated IP, a legacy DKIM setup, a receive-only domain or a pending claim. Contact support@resend.com if you need Forge on it."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 422
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - forge_unavailable
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Forge is not available for this domain."
+    InvalidAttachmentError:
+      type: object
+      description: "Attachments must either have a `content` (strings, Buffer, or Stream contents) or `path` to a remote resource (better for larger attachments)."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 413
+            - 422
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - invalid_attachment
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Attachment must have either a `content` or `path`."
+    InvalidIdempotencyKeyError:
+      type: object
+      description: "Retry with a valid idempotency key."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 400
+          description: The HTTP status code.
+          example: 400
+        name:
+          type: string
+          enum:
+            - invalid_idempotency_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Idempotency keys, if present, must have between 1 and 256 characters."
+    InvalidIdempotentRequestError:
+      type: object
+      description: "Change your idempotency key or payload."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 409
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - invalid_idempotent_request
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "This idempotency key has been used with this HTTP method and endpoint within the last 24 hours, but the request body was modified and doesn't match the original request."
+    InvalidParameterError:
+      type: object
+      description: "Check the value and make sure it's valid."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 400
+            - 409
+            - 422
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - invalid_parameter
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "The `parameter` must be a valid UUID."
+    InvalidPermissionError:
+      type: object
+      description: "Request an access token that includes the scopes required by this endpoint."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 403
+            - 422
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - invalid_permission
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Access token is missing required scopes."
+    MissingApiKeyError:
+      type: object
+      description: "Include the following header in the request: `Authorization: Bearer YOUR_API_KEY`."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 401
+          description: The HTTP status code.
+          example: 401
+        name:
+          type: string
+          enum:
+            - missing_api_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Missing API Key"
+    MissingRequiredFieldError:
+      type: object
+      description: "Check the error message to see the list of missing fields."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 422
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - missing_required_field
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "The request body is missing one or more required fields."
+    MissingRequiredParameterError:
+      type: object
+      description: "Check the error message to see the list of missing parameters."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 422
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - missing_required_parameter
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "The request is missing one or more required parameters."
+    MonthlyQuotaExceededError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to increase the monthly email quota, or on a paid plan turn on [pay-as-you-go](https://resend.com/settings/usage) to keep sending past it. Both sent and received emails count towards this quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 429
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - monthly_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You have exceeded your monthly email sending quota."
+    NotFoundError:
+      type: object
+      description: "Change your request URL to match a valid API endpoint."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 404
+          description: The HTTP status code.
+          example: 404
+        name:
+          type: string
+          enum:
+            - not_found
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "The requested endpoint does not exist."
+    RateLimitExceededError:
+      type: object
+      description: "Read the [response headers](https://resend.com/docs/api-reference/introduction#rate-limit) and reduce the rate at which you request the API. This can be done by introducing a queue mechanism or reducing the number of concurrent requests per second. If you have specific requirements, [contact support](https://resend.com/contact) to request a rate increase."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 429
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - rate_limit_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Too many requests. Please limit the number of requests per second. Or [contact support](https://resend.com/contact) to increase rate limit."
+    ResourceLockedError:
+      type: object
+      description: "Retry the request after a short delay."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 409
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - resource_locked
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Another request is already updating this resource."
+    RestrictedApiKeyError:
+      type: object
+      description: "Make sure the API key has `Full access` to perform actions other than sending emails."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 401
+            - 403
+          description: The HTTP status code.
+          example: 401
+        name:
+          type: string
+          enum:
+            - restricted_api_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "This API key is restricted to only send emails."
+    ReturnPathUnavailableError:
+      type: object
+      description: "Choose a `return_path` label that has no DNS records yet and differs from the current SES return path."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 422
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - return_path_unavailable
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "The requested return path cannot be used for Forge."
+    ServiceUnavailableError:
+      type: object
+      description: "Try the request again later. Check our [status page](https://resend-status.com) for service updates."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 503
+          description: The HTTP status code.
+          example: 503
+        name:
+          type: string
+          enum:
+            - service_unavailable
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "API is temporarily unavailable"
+    SuspendedApiKeyError:
+      type: object
+      description: "[Contact support](https://resend.com/contact) if you believe this is a mistake."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 403
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - suspended_api_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "This API key is suspended"
+    TimeoutError:
+      type: object
+      description: "Try the request again. Only the email sending endpoints return this, after 40 seconds."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 408
+          description: The HTTP status code.
+          example: 408
+        name:
+          type: string
+          enum:
+            - timeout_error
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Operation timed out. Please try again later."
+    ValidationError:
+      type: object
+      description: "The message will contain more details about what field and error were found."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          enum:
+            - 400
+            - 401
+            - 403
+            - 409
+            - 422
+            - 451
+          description: The HTTP status code.
+          example: 400
+        name:
+          type: string
+          enum:
+            - validation_error
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "An error was found with one or more fields in the request."
     PublishTemplateResponseSuccess:
       type: object
       properties:
