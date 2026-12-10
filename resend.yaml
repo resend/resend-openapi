@@ -599,7 +599,7 @@ paths:
         - Domains
       summary: Retrieve a list of domains
       parameters:
-        - $ref: '#/components/parameters/PaginationLimit'
+        - $ref: '#/components/parameters/PaginationLimitRequired'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -835,7 +835,7 @@ paths:
         - API Keys
       summary: Retrieve a list of API keys
       parameters:
-        - $ref: '#/components/parameters/PaginationLimit'
+        - $ref: '#/components/parameters/PaginationLimitRequired'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1099,6 +1099,10 @@ paths:
       summary: Retrieve a list of audiences
       deprecated: true
       description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
+      parameters:
+        - $ref: '#/components/parameters/PaginationLimitRequired'
+        - $ref: '#/components/parameters/PaginationAfter'
+        - $ref: '#/components/parameters/PaginationBefore'
       responses:
         '200':
           description: OK
@@ -1149,6 +1153,144 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetAudienceResponseSuccess'
+  /audiences/{id}/contacts:
+    get:
+      operationId: audiences/list-contacts
+      tags:
+        - Audiences
+      summary: Retrieve a list of contacts in an audience
+      deprecated: true
+      description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Audience ID.
+        - $ref: '#/components/parameters/PaginationLimitRequired'
+        - $ref: '#/components/parameters/PaginationAfter'
+        - $ref: '#/components/parameters/PaginationBefore'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListContactsResponseSuccess'
+    post:
+      operationId: audiences/create-contact
+      tags:
+        - Audiences
+      summary: Create a new contact in an audience
+      deprecated: true
+      description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Audience ID.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateContactOptions'
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateContactResponseSuccess'
+  /audiences/{id}/contacts/{contact_id}:
+    get:
+      operationId: audiences/get-contact
+      tags:
+        - Audiences
+      summary: Retrieve a single contact in an audience by ID or email
+      deprecated: true
+      description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Audience ID.
+        - name: contact_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Contact ID or email address.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetContactResponseSuccess'
+    patch:
+      operationId: audiences/update-contact
+      tags:
+        - Audiences
+      summary: Update a single contact in an audience by ID or email
+      deprecated: true
+      description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Audience ID.
+        - name: contact_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Contact ID or email address.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateContactOptions'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateContactResponseSuccess'
+    delete:
+      operationId: audiences/remove-contact
+      tags:
+        - Audiences
+      summary: Remove a contact from an audience by ID or email
+      deprecated: true
+      description: 'Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Audience ID.
+        - name: contact_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The Contact ID or email address.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RemoveContactResponseSuccess'
   /contacts:
     post:
       operationId: contacts/create
@@ -1219,7 +1361,7 @@ paths:
               - completed
               - failed
           description: Filter contact imports by status.
-        - $ref: '#/components/parameters/PaginationLimit'
+        - $ref: '#/components/parameters/PaginationLimitDefault10'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1337,7 +1479,7 @@ paths:
         - Broadcasts
       summary: Retrieve a list of broadcasts
       parameters:
-        - $ref: '#/components/parameters/PaginationLimit'
+        - $ref: '#/components/parameters/PaginationLimitRequired'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1847,7 +1989,7 @@ paths:
         - Segments
       summary: Retrieve a list of segments
       parameters:
-        - $ref: '#/components/parameters/PaginationLimit'
+        - $ref: '#/components/parameters/PaginationLimitRequired'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -1934,7 +2076,7 @@ paths:
             type: string
             format: uuid
           description: The Segment ID.
-        - $ref: '#/components/parameters/PaginationLimit'
+        - $ref: '#/components/parameters/PaginationLimitRequired'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
       responses:
@@ -4427,7 +4569,31 @@ components:
         type: integer
         minimum: 1
         maximum: 100
-      description: Number of items to return.
+        default: 20
+      description: Number of items to return. Defaults to 20.
+    PaginationLimitDefault10:
+      in: query
+      name: limit
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+      description: Number of items to return. Defaults to 10.
+    PaginationLimitRequired:
+      in: query
+      name: limit
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+      description: >-
+        Number of items to return. Starting March 9, 2027, this endpoint
+        returns 100 items by default; until then, a request without `limit`
+        returns all items. Always pass `limit` and use `after` to page through
+        the results. See https://resend.com/docs/api-reference/pagination
     PaginationAfter:
       in: query
       name: after
