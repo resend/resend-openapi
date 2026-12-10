@@ -2167,7 +2167,7 @@ paths:
             type: string
           description: The Segment ID.
       responses:
-        '200':
+        '201':
           description: OK
           content:
             application/json:
@@ -5714,7 +5714,7 @@ components:
           type: string
           description: Type of the response object.
           example: contact
-        id:
+        contact:
           type: string
           description: Unique identifier for the removed contact.
           example: 520784e2-887d-4c25-b53c-4ad46ad38100
@@ -7432,17 +7432,20 @@ components:
       properties:
         key:
           type: string
-          description: The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed.
+          description: The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed. The keys `first_name`, `last_name`, `email`, `unsubscribed`, `created_at` and `updated_at` are reserved.
         type:
           type: string
           enum:
             - string
             - number
+            - boolean
           description: The property type.
         fallback_value:
           oneOf:
             - type: string
             - type: number
+            - type: boolean
+            - type: 'null'
           description: The default value to use when the property is not set for a contact. Must match the type specified in the type field.
     CreateContactPropertyResponseSuccess:
       type: object
@@ -7478,6 +7481,7 @@ components:
           oneOf:
             - type: string
             - type: number
+            - type: boolean
             - type: 'null'
           description: The default value when the property is not set for a contact.
           example: Acme Corp
@@ -7514,6 +7518,7 @@ components:
                 oneOf:
                   - type: string
                   - type: number
+                  - type: boolean
                   - type: 'null'
                 description: The default value when the property is not set for a contact.
               created_at:
@@ -7527,7 +7532,9 @@ components:
           oneOf:
             - type: string
             - type: number
-          description: The default value to use when the property is not set for a contact. Must match the type of the property.
+            - type: boolean
+            - type: 'null'
+          description: The default value to use when the property is not set for a contact. Must match the type of the property. Set it to `null` to remove the fallback value.
     UpdateContactPropertyResponseSuccess:
       type: object
       properties:
@@ -7557,14 +7564,10 @@ components:
     AddContactToSegmentResponseSuccess:
       type: object
       properties:
-        object:
-          type: string
-          description: The object type.
-          example: contact_segment
-        contact_id:
+        id:
           type: string
           description: The ID of the contact.
-        segment_id:
+        audienceId:
           type: string
           description: The ID of the segment.
     ListContactSegmentsResponseSuccess:
@@ -7600,10 +7603,10 @@ components:
           type: string
           description: The object type.
           example: contact_segment
-        contact_id:
+        id:
           type: string
           description: The ID of the contact.
-        segment_id:
+        audienceId:
           type: string
           description: The ID of the segment.
         deleted:
