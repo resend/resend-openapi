@@ -75,6 +75,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendEmailResponse'
+        '400':
+          $ref: '#/components/responses/SendBadRequest'
+        '401':
+          $ref: '#/components/responses/SendUnauthorized'
+        '403':
+          $ref: '#/components/responses/SendForbidden'
+          description: "`validation_error` when the `from` domain is not verified, when the API key may not send from that domain, or when `from` uses `resend.dev` and a recipient is not your own address."
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "The template in `template.id` or the topic in `topic_id` does not exist."
+        '408':
+          $ref: '#/components/responses/SendRequestTimeout'
+        '409':
+          $ref: '#/components/responses/IdempotencyConflict'
+        '422':
+          $ref: '#/components/responses/SendUnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/SendTooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/SendServiceUnavailable'
     get:
       operationId: emails/list
       tags:
@@ -91,6 +113,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListEmailsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "The `after` or `before` cursor names an email that does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}:
     get:
       operationId: emails/get
@@ -111,6 +150,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Email'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No email with this ID, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: emails/update
       tags:
@@ -136,6 +192,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No email with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+          description: "`validation_error` when the email is not scheduled or a field is invalid."
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/cancel:
     post:
       operationId: emails/cancel
@@ -156,6 +230,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No email with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+          description: "`validation_error` when the email is not scheduled or was already sent."
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/share:
     post:
       operationId: emails/share
@@ -182,6 +274,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ShareEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No email with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/batch:
     post:
       operationId: emails/send-batch
@@ -196,6 +305,20 @@ paths:
             type: string
             maxLength: 256
           description: A unique identifier for the request to ensure emails are only sent once. [Learn more](https://resend.com/docs/dashboard/emails/idempotency-keys)
+        - in: header
+          name: x-batch-validation
+          required: false
+          schema:
+            type: string
+            enum:
+              - strict
+              - permissive
+            default: strict
+          description: >-
+            How the batch handles invalid emails. `strict` fails the whole batch
+            on the first invalid email. `permissive` sends the valid emails and
+            lists the invalid ones in `errors`. Topic checks run only in `strict`
+            mode.
       requestBody:
         content:
           application/json:
@@ -210,6 +333,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateBatchEmailsResponse'
+        '202':
+          description: In `permissive` mode, one or more emails failed validation. `errors` lists them, and the valid emails were sent.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateBatchEmailsPartialResponse'
+        '400':
+          $ref: '#/components/responses/SendBadRequest'
+          description: "The request is malformed, or the `Idempotency-Key` or `x-batch-validation` header is invalid."
+        '401':
+          $ref: '#/components/responses/SendUnauthorized'
+        '403':
+          $ref: '#/components/responses/SendForbidden'
+          description: "In `strict` mode, `validation_error` when a `from` domain is not verified or the API key may not send from it."
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "In `strict` mode, a template or a topic named in the batch does not exist."
+        '408':
+          $ref: '#/components/responses/SendRequestTimeout'
+        '409':
+          $ref: '#/components/responses/IdempotencyConflict'
+        '422':
+          $ref: '#/components/responses/SendUnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/SendTooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/SendServiceUnavailable'
   /emails/{email_id}/attachments:
     get:
       operationId: emails/list-attachments
@@ -251,6 +403,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAttachmentsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No email with this ID, the email is older than the team's retention period, or the `after` or `before` cursor names an attachment that does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/{email_id}/attachments/{attachment_id}:
     get:
       operationId: emails/get-attachment
@@ -279,6 +448,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RetrievedAttachment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No email with this ID, no attachment with this ID on that email, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving:
     get:
       operationId: emails/list-receiving
@@ -575,6 +761,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetEmailsMetricsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /domains:
     post:
       operationId: domains/create
@@ -4455,6 +4655,176 @@ components:
         is case-insensitive and never falls back to the inbox `name`. An
         address that matches no inbox returns a 404.
       example: b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1
+  responses:
+    BadRequest:
+      description: "The request is malformed or the API key is invalid."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+    Unauthorized:
+      description: "The request has no valid credentials, or the API key may not call this endpoint."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/MissingApiKeyError'
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                missing_api_key: '#/components/schemas/MissingApiKeyError'
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                validation_error: '#/components/schemas/ValidationError'
+    Forbidden:
+      description: "The credentials are valid but not allowed to perform this request."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/InvalidPermissionError'
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/SuspendedApiKeyError'
+            discriminator:
+              propertyName: name
+              mapping:
+                invalid_permission: '#/components/schemas/InvalidPermissionError'
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+    NotFound:
+      description: "The resource does not exist."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/NotFoundError'
+    UnprocessableEntity:
+      description: "The request is well formed but a value is invalid."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+    TooManyRequests:
+      description: "The rate limit was exceeded."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RateLimitExceededError'
+    InternalServerError:
+      description: "An unexpected error occurred."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApplicationError'
+    ServiceUnavailable:
+      description: "The service is temporarily unavailable."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ApplicationError'
+              - $ref: '#/components/schemas/ServiceUnavailableError'
+            discriminator:
+              propertyName: name
+              mapping:
+                application_error: '#/components/schemas/ApplicationError'
+                service_unavailable: '#/components/schemas/ServiceUnavailableError'
+    SendBadRequest:
+      description: "The request is malformed or the `Idempotency-Key` header is invalid."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/InvalidIdempotencyKeyError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                invalid_idempotency_key: '#/components/schemas/InvalidIdempotencyKeyError'
+                validation_error: '#/components/schemas/ValidationError'
+    SendUnauthorized:
+      description: "The request has no valid credentials."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/MissingApiKeyError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                missing_api_key: '#/components/schemas/MissingApiKeyError'
+                validation_error: '#/components/schemas/ValidationError'
+    SendForbidden:
+      description: "The credentials are valid but not allowed to perform this request."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/SuspendedApiKeyError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                validation_error: '#/components/schemas/ValidationError'
+    SendRequestTimeout:
+      description: "The request took more than 40 seconds."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/TimeoutError'
+    IdempotencyConflict:
+      description: "Another request with the same idempotency key is in progress, or the key was used with a different body in the last 24 hours."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/ConcurrentIdempotentRequestsError'
+              - $ref: '#/components/schemas/InvalidIdempotentRequestError'
+            discriminator:
+              propertyName: name
+              mapping:
+                concurrent_idempotent_requests: '#/components/schemas/ConcurrentIdempotentRequestsError'
+                invalid_idempotent_request: '#/components/schemas/InvalidIdempotentRequestError'
+    SendUnprocessableEntity:
+      description: "A field is missing or invalid."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/InvalidAttachmentError'
+              - $ref: '#/components/schemas/MissingRequiredFieldError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                invalid_attachment: '#/components/schemas/InvalidAttachmentError'
+                missing_required_field: '#/components/schemas/MissingRequiredFieldError'
+                validation_error: '#/components/schemas/ValidationError'
+    SendTooManyRequests:
+      description: "The rate limit, or the daily or monthly sending quota, was exceeded."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/DailyQuotaExceededError'
+              - $ref: '#/components/schemas/MonthlyQuotaExceededError'
+              - $ref: '#/components/schemas/RateLimitExceededError'
+            discriminator:
+              propertyName: name
+              mapping:
+                daily_quota_exceeded: '#/components/schemas/DailyQuotaExceededError'
+                monthly_quota_exceeded: '#/components/schemas/MonthlyQuotaExceededError'
+                rate_limit_exceeded: '#/components/schemas/RateLimitExceededError'
+    SendServiceUnavailable:
+      description: "The service is temporarily unavailable."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApplicationError'
   schemas:
     SendEmailRequest:
       type: object
@@ -4574,6 +4944,8 @@ components:
         - id
     SendEmailResponse:
       type: object
+      required:
+        - id
       properties:
         id:
           type: string
@@ -4588,6 +4960,9 @@ components:
           description: Schedule email to be sent later. The date should be in ISO 8601 format.
     UpdateEmailResponse:
       type: object
+      required:
+        - object
+        - id
       properties:
         object:
           type: string
@@ -4605,6 +4980,10 @@ components:
           description: How long the link stays valid for, as a duration like `10m`, `2 hours`, or `1 day`. Defaults to `48h` and cannot exceed 48 hours.
     ShareEmailResponse:
       type: object
+      required:
+        - object
+        - id
+        - url
       properties:
         object:
           type: string
@@ -4620,6 +4999,21 @@ components:
           example: 'https://resend.com/shared?token=eyJhbGciOiJIUzI1NiJ9...'
     Email:
       type: object
+      required:
+        - object
+        - id
+        - to
+        - from
+        - created_at
+        - subject
+        - html
+        - text
+        - bcc
+        - cc
+        - reply_to
+        - last_event
+        - scheduled_at
+        - message_id
       properties:
         object:
           type: string
@@ -4700,8 +5094,57 @@ components:
           description: The tags attached to the email. Present when the email has tags.
           items:
             $ref: '#/components/schemas/Tag'
+        bounce:
+          type: object
+          description: The bounce details. Present only when `last_event` is `bounced`.
+          required:
+            - message
+            - type
+            - subType
+            - diagnosticCode
+          properties:
+            message:
+              type: [string, "null"]
+              description: A description of the bounce, based on `type` and `subType`.
+            type:
+              type: [string, "null"]
+              description: The bounce type.
+              enum:
+                - Undetermined
+                - Transient
+                - Permanent
+                - null
+            subType:
+              type: [string, "null"]
+              description: The bounce subtype.
+              enum:
+                - Undetermined
+                - General
+                - NoEmail
+                - MailboxFull
+                - MessageTooLarge
+                - ContentRejected
+                - AttachmentRejected
+                - null
+            diagnosticCode:
+              type: array
+              items:
+                type: string
+              description: The diagnostic codes from the receiving server.
     ListEmailsItem:
       type: object
+      required:
+        - id
+        - to
+        - from
+        - created_at
+        - subject
+        - bcc
+        - cc
+        - reply_to
+        - last_event
+        - scheduled_at
+        - message_id
       properties:
         id:
           type: string
@@ -4768,6 +5211,10 @@ components:
           example: '2023-04-03 22:13:42.674981+00'
     ListEmailsResponse:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -4784,6 +5231,14 @@ components:
             $ref: '#/components/schemas/ListEmailsItem'
     GetEmailsMetricsResponse:
       type: object
+      required:
+        - object
+        - start_date
+        - end_date
+        - metrics
+        - dimensions
+        - granularity
+        - totals
       properties:
         object:
           type: string
@@ -4974,15 +5429,60 @@ components:
               description: The rate-limit window, e.g. `'1000ms'`.
     CreateBatchEmailsResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
           items:
             type: object
+            required:
+              - id
             properties:
               id:
                 type: string
                 description: The ID of the sent email.
+        errors:
+          type: array
+          description: The emails that failed validation. Present only in `permissive` mode, and empty when every email is valid.
+          items:
+            $ref: '#/components/schemas/BatchEmailError'
+    CreateBatchEmailsPartialResponse:
+      type: object
+      required:
+        - data
+        - errors
+      properties:
+        data:
+          type: array
+          description: The emails that were sent. Empty when every email failed validation.
+          items:
+            type: object
+            required:
+              - id
+            properties:
+              id:
+                type: string
+                description: The ID of the sent email.
+        errors:
+          type: array
+          minItems: 1
+          description: The emails that failed validation.
+          items:
+            $ref: '#/components/schemas/BatchEmailError'
+    BatchEmailError:
+      type: object
+      required:
+        - index
+        - message
+      properties:
+        index:
+          type: integer
+          minimum: 0
+          description: The position of the email in the request array, starting at 0.
+        message:
+          type: string
+          description: Why the email failed validation.
     DomainCapabilities:
       type: object
       description: Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
@@ -7285,6 +7785,363 @@ components:
                   - enabled
                   - draining
                 description: The current status of the resource that uses this one.
+    ApplicationError:
+      type: object
+      description: "Try the request again later. If the error does not resolve, check our [status page](https://resend-status.com) for service updates."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 500
+        name:
+          type: string
+          enum:
+            - application_error
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "An unexpected error occurred."
+    ConcurrentIdempotentRequestsError:
+      type: object
+      description: "Try the request again later."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - concurrent_idempotent_requests
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "There is another request in progress with the same idempotency key."
+    DailyQuotaExceededError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to remove the daily quota limit or wait for the quota to reset at midnight UTC. Both sent and received emails count towards this quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - daily_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You have reached your daily email sending quota."
+    InvalidAttachmentError:
+      type: object
+      description: "Each attachment needs a `content` or a `path`."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - invalid_attachment
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Attachment must have either a `content` or `path`."
+    InvalidIdempotencyKeyError:
+      type: object
+      description: "Retry with a valid idempotency key."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 400
+        name:
+          type: string
+          enum:
+            - invalid_idempotency_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Idempotency keys, if present, must have between 1 and 256 characters."
+    InvalidIdempotentRequestError:
+      type: object
+      description: "Change your idempotency key or payload."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - invalid_idempotent_request
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "This idempotency key has been used with this HTTP method and endpoint within the last 24 hours, but the request body was modified and doesn't match the original request."
+    InvalidPermissionError:
+      type: object
+      description: "Request an access token that includes the scopes required by this endpoint."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - invalid_permission
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Access token is missing required scopes."
+    MissingApiKeyError:
+      type: object
+      description: "Include the following header in the request: `Authorization: Bearer YOUR_API_KEY`."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 401
+        name:
+          type: string
+          enum:
+            - missing_api_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Missing API Key"
+    MissingRequiredFieldError:
+      type: object
+      description: "Check the error message to see the list of missing fields."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - missing_required_field
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "The request body is missing one or more required fields."
+    MonthlyQuotaExceededError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to increase the monthly email quota, or on a paid plan turn on [pay-as-you-go](https://resend.com/settings/usage) to keep sending past it. Both sent and received emails count towards this quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - monthly_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You have reached your monthly email sending quota."
+    NotFoundError:
+      type: object
+      description: "The resource does not exist. The message names it."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 404
+        name:
+          type: string
+          enum:
+            - not_found
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Email not found"
+    RateLimitExceededError:
+      type: object
+      description: "Read the [rate limit headers](https://resend.com/docs/api-reference/introduction#rate-limit) and send fewer requests per second. To ask for a higher limit, [contact support](https://resend.com/contact)."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - rate_limit_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Too many requests. Please limit the number of requests per second. Or [contact support](https://resend.com/contact) to increase rate limit."
+    RestrictedApiKeyError:
+      type: object
+      description: "The API key or token may not perform this request. The message gives the reason."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 401
+        name:
+          type: string
+          enum:
+            - restricted_api_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "This API key is restricted to only send emails."
+    ServiceUnavailableError:
+      type: object
+      description: "Try the request again later. Check our [status page](https://resend-status.com) for service updates."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 503
+        name:
+          type: string
+          enum:
+            - service_unavailable
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "API is temporarily unavailable"
+    SuspendedApiKeyError:
+      type: object
+      description: "[Contact support](https://resend.com/contact) if you believe this is a mistake."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - suspended_api_key
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "This API key is suspended"
+    TimeoutError:
+      type: object
+      description: "The request took more than 40 seconds. Try the request again."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 408
+        name:
+          type: string
+          enum:
+            - timeout_error
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Operation timed out. Please try again later."
+    ValidationError:
+      type: object
+      description: "The message gives the cause."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 400
+        name:
+          type: string
+          enum:
+            - validation_error
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "An error was found with one or more fields in the request."
     PublishTemplateResponseSuccess:
       type: object
       properties:
