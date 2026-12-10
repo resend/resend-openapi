@@ -5736,7 +5736,7 @@ components:
           type: string
           description: Type of the response object.
           example: contact
-        id:
+        contact:
           type: string
           description: Unique identifier for the removed contact.
           example: 520784e2-887d-4c25-b53c-4ad46ad38100
