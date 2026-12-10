@@ -540,6 +540,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListReceivedEmailsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "The `after` or `before` cursor names an email that does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}:
     get:
       operationId: emails/get-receiving
@@ -575,6 +592,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetReceivedEmailResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ReceivedEmailForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No received email with this ID, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}/attachments:
     get:
       operationId: emails/list-receiving-attachments
@@ -616,6 +650,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListAttachmentsResponse'
+        '400':
+          $ref: '#/components/responses/ReceivedAttachmentBadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ReceivedEmailForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No received email with this ID, the email is older than the team's retention period, or the `after` or `before` cursor names an attachment that does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/receiving/{email_id}/attachments/{attachment_id}:
     get:
       operationId: emails/get-receiving-attachment
@@ -644,6 +695,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RetrievedAttachment'
+        '400':
+          $ref: '#/components/responses/ReceivedAttachmentBadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/ReceivedEmailForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No received email with this ID, no attachment with this ID on that email, or the email is older than the team's retention period."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /emails/metrics:
     get:
       operationId: emails/metrics
@@ -4825,6 +4893,36 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApplicationError'
+    ReceivedAttachmentBadRequest:
+      description: "`invalid_parameter` for some older received emails whose attachments cannot be downloaded through the API."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/InvalidParameterError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                invalid_parameter: '#/components/schemas/InvalidParameterError'
+                validation_error: '#/components/schemas/ValidationError'
+    ReceivedEmailForbidden:
+      description: "`email_above_quota` when the team was over its monthly email quota when the email arrived."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/EmailAboveQuotaError'
+              - $ref: '#/components/schemas/InvalidPermissionError'
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/SuspendedApiKeyError'
+            discriminator:
+              propertyName: name
+              mapping:
+                email_above_quota: '#/components/schemas/EmailAboveQuotaError'
+                invalid_permission: '#/components/schemas/InvalidPermissionError'
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
   schemas:
     SendEmailRequest:
       type: object
@@ -6841,6 +6939,14 @@ components:
                 example: 30
     RetrievedAttachment:
       type: object
+      required:
+        - object
+        - id
+        - content_type
+        - content_disposition
+        - size
+        - download_url
+        - expires_at
       properties:
         object:
           type: string
@@ -6852,8 +6958,8 @@ components:
           description: The ID of the attachment.
           example: '660e8400-e29b-41d4-a716-446655440000'
         filename:
-          type: [string, "null"]
-          description: The filename of the attachment.
+          type: string
+          description: The filename of the attachment. Absent when the attachment has no filename.
           example: 'document.pdf'
         content_type:
           type: string
@@ -6861,14 +6967,13 @@ components:
           example: 'application/pdf'
         content_id:
           type: string
-          description: The content ID for inline attachments.
+          description: The content ID for inline attachments. Absent when the attachment has no content ID.
           example: 'img001'
         content_disposition:
-          type: [string, "null"]
+          type: string
           enum:
             - inline
             - attachment
-            - null
           description: How the attachment should be displayed.
           example: 'attachment'
         download_url:
@@ -6886,6 +6991,10 @@ components:
           example: 2048
     ListAttachmentsResponse:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -6900,6 +7009,13 @@ components:
           description: Array containing attachment information.
           items:
             type: object
+            required:
+              - id
+              - content_type
+              - content_disposition
+              - size
+              - download_url
+              - expires_at
             properties:
               id:
                 type: string
@@ -6907,8 +7023,8 @@ components:
                 description: The ID of the attachment.
                 example: '660e8400-e29b-41d4-a716-446655440000'
               filename:
-                type: [string, "null"]
-                description: The filename of the attachment.
+                type: string
+                description: The filename of the attachment. Absent when the attachment has no filename.
                 example: 'document.pdf'
               content_type:
                 type: string
@@ -6916,14 +7032,13 @@ components:
                 example: 'application/pdf'
               content_id:
                 type: string
-                description: The content ID for inline attachments.
+                description: The content ID for inline attachments. Absent when the attachment has no content ID.
                 example: 'img001'
               content_disposition:
-                type: [string, "null"]
+                type: string
                 enum:
                   - inline
                   - attachment
-                  - null
                 description: How the attachment should be displayed.
                 example: 'attachment'
               download_url:
@@ -6941,6 +7056,24 @@ components:
                 example: 2048
     GetReceivedEmailResponse:
       type: object
+      required:
+        - object
+        - id
+        - to
+        - from
+        - subject
+        - message_id
+        - bcc
+        - cc
+        - reply_to
+        - received_for
+        - authentication
+        - raw
+        - html
+        - html_format
+        - text
+        - created_at
+        - attachments
       properties:
         object:
           type: string
@@ -6995,6 +7128,10 @@ components:
           example: ['forwarded@example.com']
         authentication:
           type: [object, "null"]
+          required:
+            - spf
+            - dkim
+            - dmarc
           description: The SPF, DKIM and DMARC verdicts for the email, or null for emails received before verdicts were recorded.
           properties:
             spf:
@@ -7029,6 +7166,9 @@ components:
               description: The DMARC verdict.
         raw:
           type: [object, "null"]
+          required:
+            - download_url
+            - expires_at
           description: A signed link to download the raw message, or null when the raw message is not available.
           properties:
             download_url:
@@ -7069,6 +7209,13 @@ components:
           description: Array of attachments.
           items:
             type: object
+            required:
+              - id
+              - filename
+              - content_type
+              - content_id
+              - content_disposition
+              - size
             properties:
               id:
                 type: string
@@ -7085,16 +7232,16 @@ components:
                 description: The content ID for inline attachments.
               content_disposition:
                 type: [string, "null"]
-                enum:
-                  - inline
-                  - attachment
-                  - null
-                description: How the attachment should be displayed.
+                description: The `Content-Disposition` value from the received message, usually `inline` or `attachment`, or null when the message has none.
               size:
                 type: integer
                 description: Size of the attachment in bytes.
     ListReceivedEmailsResponse:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -7109,6 +7256,17 @@ components:
           description: Array containing received email information.
           items:
             type: object
+            required:
+              - id
+              - to
+              - from
+              - subject
+              - message_id
+              - bcc
+              - cc
+              - reply_to
+              - created_at
+              - attachments
             properties:
               id:
                 type: string
@@ -7158,6 +7316,13 @@ components:
                 description: Array of attachments for this email.
                 items:
                   type: object
+                  required:
+                    - id
+                    - filename
+                    - content_type
+                    - content_id
+                    - content_disposition
+                    - size
                   properties:
                     id:
                       type: string
@@ -7174,11 +7339,7 @@ components:
                       description: The content ID for inline attachments.
                     content_disposition:
                       type: [string, "null"]
-                      enum:
-                        - inline
-                        - attachment
-                        - null
-                      description: How the attachment should be displayed.
+                      description: The `Content-Disposition` value from the received message, usually `inline` or `attachment`, or null when the message has none.
                     size:
                       type: [integer, "null"]
                       description: Size of the attachment in bytes.
@@ -7848,6 +8009,27 @@ components:
           type: string
           description: A human-readable explanation. The text varies by cause.
           example: "You have reached your daily email sending quota."
+    EmailAboveQuotaError:
+      type: object
+      description: "[Upgrade your plan](https://resend.com/settings/billing) to increase your quota."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 403
+        name:
+          type: string
+          enum:
+            - email_above_quota
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "You can't retrieve this email's content because it was above quota when received."
     InvalidAttachmentError:
       type: object
       description: "Each attachment needs a `content` or a `path`."
@@ -7911,6 +8093,27 @@ components:
           type: string
           description: A human-readable explanation. The text varies by cause.
           example: "This idempotency key has been used with this HTTP method and endpoint within the last 24 hours, but the request body was modified and doesn't match the original request."
+    InvalidParameterError:
+      type: object
+      description: "Check the value and make sure it's valid."
+      required:
+        - statusCode
+        - name
+        - message
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 400
+        name:
+          type: string
+          enum:
+            - invalid_parameter
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation. The text varies by cause.
+          example: "Signed URLs are not supported for unified attachments"
     InvalidPermissionError:
       type: object
       description: "Request an access token that includes the scopes required by this endpoint."
