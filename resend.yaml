@@ -7432,7 +7432,7 @@ components:
       properties:
         key:
           type: string
-          description: The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed.
+          description: The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed. The keys `first_name`, `last_name`, `email`, `unsubscribed`, `created_at` and `updated_at` are reserved.
         type:
           type: string
           enum:
