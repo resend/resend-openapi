@@ -7445,6 +7445,7 @@ components:
             - type: string
             - type: number
             - type: boolean
+            - type: 'null'
           description: The default value to use when the property is not set for a contact. Must match the type specified in the type field.
     CreateContactPropertyResponseSuccess:
       type: object
@@ -7532,7 +7533,8 @@ components:
             - type: string
             - type: number
             - type: boolean
-          description: The default value to use when the property is not set for a contact. Must match the type of the property.
+            - type: 'null'
+          description: The default value to use when the property is not set for a contact. Must match the type of the property. Set it to `null` to remove the fallback value.
     UpdateContactPropertyResponseSuccess:
       type: object
       properties:
