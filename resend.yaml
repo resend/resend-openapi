@@ -597,22 +597,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`email_above_quota` when the email arrived while the team was over its plan's quota."
-          content:
-            application/json:
-              schema:
-                oneOf:
-                  - $ref: '#/components/schemas/EmailAboveQuotaError'
-                  - $ref: '#/components/schemas/InvalidPermissionError'
-                  - $ref: '#/components/schemas/RestrictedApiKeyError'
-                  - $ref: '#/components/schemas/SuspendedApiKeyError'
-                discriminator:
-                  propertyName: name
-                  mapping:
-                    email_above_quota: '#/components/schemas/EmailAboveQuotaError'
-                    invalid_permission: '#/components/schemas/InvalidPermissionError'
-                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
-                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+          $ref: '#/components/responses/ReceivedEmailForbidden'
         '404':
           $ref: '#/components/responses/NotFound'
           description: "No received email with this ID, or the email is older than the team's retention period."
@@ -666,40 +651,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/ListAttachmentsResponse'
         '400':
-          description: "`invalid_parameter` when the email stores its attachments in an old format that has no signed URLs."
-          content:
-            application/json:
-              schema:
-                oneOf:
-                  - $ref: '#/components/schemas/InvalidParameterError'
-                  - $ref: '#/components/schemas/ValidationError'
-                discriminator:
-                  propertyName: name
-                  mapping:
-                    invalid_parameter: '#/components/schemas/InvalidParameterError'
-                    validation_error: '#/components/schemas/ValidationError'
+          $ref: '#/components/responses/ReceivedAttachmentBadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`email_above_quota` when the email arrived while the team was over its plan's quota."
-          content:
-            application/json:
-              schema:
-                oneOf:
-                  - $ref: '#/components/schemas/EmailAboveQuotaError'
-                  - $ref: '#/components/schemas/InvalidPermissionError'
-                  - $ref: '#/components/schemas/RestrictedApiKeyError'
-                  - $ref: '#/components/schemas/SuspendedApiKeyError'
-                discriminator:
-                  propertyName: name
-                  mapping:
-                    email_above_quota: '#/components/schemas/EmailAboveQuotaError'
-                    invalid_permission: '#/components/schemas/InvalidPermissionError'
-                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
-                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+          $ref: '#/components/responses/ReceivedEmailForbidden'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "No received email with this ID, or the email is older than the team's retention period."
+          description: "No received email with this ID, the email is older than the team's retention period, or the `after` or `before` cursor names an attachment that does not exist."
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
         '429':
@@ -737,40 +696,14 @@ paths:
               schema:
                 $ref: '#/components/schemas/RetrievedAttachment'
         '400':
-          description: "`invalid_parameter` when the email stores its attachments in an old format that has no signed URLs."
-          content:
-            application/json:
-              schema:
-                oneOf:
-                  - $ref: '#/components/schemas/InvalidParameterError'
-                  - $ref: '#/components/schemas/ValidationError'
-                discriminator:
-                  propertyName: name
-                  mapping:
-                    invalid_parameter: '#/components/schemas/InvalidParameterError'
-                    validation_error: '#/components/schemas/ValidationError'
+          $ref: '#/components/responses/ReceivedAttachmentBadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`email_above_quota` when the email arrived while the team was over its plan's quota."
-          content:
-            application/json:
-              schema:
-                oneOf:
-                  - $ref: '#/components/schemas/EmailAboveQuotaError'
-                  - $ref: '#/components/schemas/InvalidPermissionError'
-                  - $ref: '#/components/schemas/RestrictedApiKeyError'
-                  - $ref: '#/components/schemas/SuspendedApiKeyError'
-                discriminator:
-                  propertyName: name
-                  mapping:
-                    email_above_quota: '#/components/schemas/EmailAboveQuotaError'
-                    invalid_permission: '#/components/schemas/InvalidPermissionError'
-                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
-                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+          $ref: '#/components/responses/ReceivedEmailForbidden'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "No received email or attachment with this ID, or the email is older than the team's retention period."
+          description: "No received email with this ID, no attachment with this ID on that email, or the email is older than the team's retention period."
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
         '429':
@@ -4960,6 +4893,36 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApplicationError'
+    ReceivedAttachmentBadRequest:
+      description: "`invalid_parameter` for some older received emails whose attachments cannot be downloaded through the API."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/InvalidParameterError'
+              - $ref: '#/components/schemas/ValidationError'
+            discriminator:
+              propertyName: name
+              mapping:
+                invalid_parameter: '#/components/schemas/InvalidParameterError'
+                validation_error: '#/components/schemas/ValidationError'
+    ReceivedEmailForbidden:
+      description: "`email_above_quota` when the team was over its monthly email quota when the email arrived."
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/EmailAboveQuotaError'
+              - $ref: '#/components/schemas/InvalidPermissionError'
+              - $ref: '#/components/schemas/RestrictedApiKeyError'
+              - $ref: '#/components/schemas/SuspendedApiKeyError'
+            discriminator:
+              propertyName: name
+              mapping:
+                email_above_quota: '#/components/schemas/EmailAboveQuotaError'
+                invalid_permission: '#/components/schemas/InvalidPermissionError'
+                restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
   schemas:
     SendEmailRequest:
       type: object
@@ -7109,7 +7072,6 @@ components:
         - html
         - html_format
         - text
-        - headers
         - created_at
         - attachments
       properties:
@@ -7270,11 +7232,7 @@ components:
                 description: The content ID for inline attachments.
               content_disposition:
                 type: [string, "null"]
-                enum:
-                  - inline
-                  - attachment
-                  - null
-                description: How the attachment should be displayed.
+                description: The `Content-Disposition` value from the received message, usually `inline` or `attachment`, or null when the message has none.
               size:
                 type: integer
                 description: Size of the attachment in bytes.
@@ -7381,11 +7339,7 @@ components:
                       description: The content ID for inline attachments.
                     content_disposition:
                       type: [string, "null"]
-                      enum:
-                        - inline
-                        - attachment
-                        - null
-                      description: How the attachment should be displayed.
+                      description: The `Content-Disposition` value from the received message, usually `inline` or `attachment`, or null when the message has none.
                     size:
                       type: [integer, "null"]
                       description: Size of the attachment in bytes.
@@ -8150,7 +8104,7 @@ components:
         statusCode:
           type: integer
           description: The HTTP status code.
-          example: 422
+          example: 400
         name:
           type: string
           enum:
