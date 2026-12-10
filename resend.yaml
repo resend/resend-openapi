@@ -155,7 +155,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Email'
+                $ref: '#/components/schemas/UpdateEmailResponse'
   /emails/{email_id}/share:
     post:
       operationId: emails/share
@@ -4660,7 +4660,7 @@ components:
             type: string
           description: The email addresses to which replies should be sent.
         last_event:
-          type: string
+          type: [string, "null"]
           description: The status of the email.
           enum:
             - bounced
@@ -4675,6 +4675,7 @@ components:
             - scheduled
             - sent
             - suppressed
+            - null
           example: 'delivered'
     ListEmailsResponse:
       type: object
@@ -6930,7 +6931,7 @@ components:
           description: Timestamp indicating when the template was created.
           example: '2023-10-06 23:47:56.678+00'
         updated_at:
-          type: string
+          type: [string, "null"]
           description: Timestamp indicating when the template was last updated.
           example: '2023-10-06 23:47:56.678+00'
         status:
@@ -6966,7 +6967,7 @@ components:
           description: Timestamp indicating when the template was created.
           example: '2023-10-06 23:47:56.678+00'
         updated_at:
-          type: string
+          type: [string, "null"]
           description: Timestamp indicating when the template was last updated.
           example: '2023-10-06 23:47:56.678+00'
         alias:
