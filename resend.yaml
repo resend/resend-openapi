@@ -1593,12 +1593,61 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateBroadcastOptions'
       responses:
-        '201':
+        '200':
           description: OK
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`validation_error` when the `from` domain is `resend.dev` or not verified, or the API key may not send from it."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "The segment or topic does not exist."
+        '422':
+          description: "The request is well formed but a value is invalid."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/MissingRequiredFieldError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    missing_required_field: '#/components/schemas/MissingRequiredFieldError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          description: "The account is marked for investigation."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: broadcasts/list
       tags:
@@ -1615,6 +1664,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListBroadcastsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "The `after` or `before` cursor names a broadcast that does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}:
     delete:
       operationId: broadcasts/remove
@@ -1635,6 +1701,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RemoveBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`validation_error` when the broadcast is not a draft or scheduled."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     get:
       operationId: broadcasts/get
       tags:
@@ -1654,6 +1752,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
     patch:
       operationId: broadcasts/update
       tags:
@@ -1678,6 +1793,44 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UpdateBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`validation_error` when the broadcast is not a draft, or when the `from` domain is `resend.dev` or not verified, or the API key may not send from it."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID, or the segment or topic does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          description: "The account is marked for investigation."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/send:
     post:
       operationId: broadcasts/send
@@ -1703,6 +1856,44 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SendBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`validation_error` when the `from` domain is `resend.dev` or not verified, or the API key may not send from it, or when the team is over its contacts quota."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID, or the broadcast's segment or topic does not exist."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '451':
+          description: "The account is marked for investigation."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/cancel:
     post:
       operationId: broadcasts/cancel
@@ -1728,6 +1919,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CancelBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: "`validation_error` when the broadcast is not queued or scheduled."
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InvalidPermissionError'
+                  - $ref: '#/components/schemas/RestrictedApiKeyError'
+                  - $ref: '#/components/schemas/SuspendedApiKeyError'
+                  - $ref: '#/components/schemas/ValidationError'
+                discriminator:
+                  propertyName: name
+                  mapping:
+                    invalid_permission: '#/components/schemas/InvalidPermissionError'
+                    restricted_api_key: '#/components/schemas/RestrictedApiKeyError'
+                    suspended_api_key: '#/components/schemas/SuspendedApiKeyError'
+                    validation_error: '#/components/schemas/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/duplicate:
     post:
       operationId: broadcasts/duplicate
@@ -1754,6 +1977,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DuplicateBroadcastResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/recipients:
     get:
       operationId: broadcasts/recipients
@@ -1812,6 +2052,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListBroadcastRecipientsResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /broadcasts/{id}/clicked-links:
     get:
       operationId: broadcasts/list-clicked-links
@@ -1836,6 +2093,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListBroadcastClickedLinksResponseSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+          description: "No broadcast with this ID."
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
   /webhooks:
     post:
       operationId: webhooks/create
@@ -6623,6 +6897,9 @@ components:
             Schedule time to send the broadcast. Can only be used if `send` is true.
     CreateBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
       properties:
         id:
           type: string
@@ -6634,6 +6911,10 @@ components:
           example: broadcast
     ListBroadcastsResponseSuccess:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -6648,6 +6929,15 @@ components:
           description: Array containing broadcast information.
           items:
             type: object
+            required:
+              - id
+              - name
+              - audience_id
+              - segment_id
+              - status
+              - created_at
+              - scheduled_at
+              - sent_at
             properties:
               id:
                 type: string
@@ -6684,6 +6974,23 @@ components:
                 example: "2023-10-06 22:59:55.977+00"
     GetBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
+        - name
+        - audience_id
+        - segment_id
+        - from
+        - subject
+        - reply_to
+        - preview_text
+        - status
+        - created_at
+        - scheduled_at
+        - sent_at
+        - text
+        - html
+        - topic_id
       properties:
         object:
           type: string
@@ -6787,6 +7094,9 @@ components:
           description: The topic ID that the broadcast will be scoped to.
     UpdateBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
       properties:
         id:
           type: string
@@ -6798,6 +7108,10 @@ components:
           example: broadcast
     RemoveBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
+        - deleted
       properties:
         id:
           type: string
@@ -6819,6 +7133,9 @@ components:
           description: Schedule email to be sent later. The date should be in ISO 8601 format.
     SendBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
       properties:
         object:
           type: string
@@ -6830,6 +7147,9 @@ components:
           example: 78261eea-8f8b-4381-83c6-79fa7120f1cf
     CancelBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
       properties:
         id:
           type: string
@@ -6841,6 +7161,9 @@ components:
           example: broadcast
     DuplicateBroadcastResponseSuccess:
       type: object
+      required:
+        - object
+        - id
       properties:
         id:
           type: string
@@ -6852,6 +7175,10 @@ components:
           example: broadcast
     ListBroadcastRecipientsResponseSuccess:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -6866,6 +7193,10 @@ components:
           description: Array containing broadcast recipients.
           items:
             type: object
+            required:
+              - id
+              - contact_id
+              - email
             properties:
               id:
                 type: string
@@ -6884,17 +7215,21 @@ components:
                 description: The number of times this recipient triggered the event. Only present when `type` is `opened` or `clicked`.
                 example: 3
               bounce_type:
-                type: string
+                type: [string, "null"]
                 enum:
-                  - permanent
-                  - transient
-                  - undetermined
-                description: The type of bounce. Only present when `type` is `bounced`.
+                  - Permanent
+                  - Transient
+                  - Undetermined
+                  - null
+                description: The type of bounce, or null when it is not known. Only present when `type` is `bounced`.
               clicked_links:
                 type: array
                 description: The links this recipient clicked. Only present when `type` is `clicked`.
                 items:
                   type: object
+                  required:
+                    - url
+                    - clicks
                   properties:
                     url:
                       type: string
@@ -6906,6 +7241,10 @@ components:
                       example: 2
     ListBroadcastClickedLinksResponseSuccess:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -6920,6 +7259,11 @@ components:
           description: Array containing the broadcast's clicked links.
           items:
             type: object
+            required:
+              - id
+              - url
+              - clicks
+              - unique_clicks
             properties:
               id:
                 type: string
