@@ -4697,9 +4697,75 @@ components:
           example: '2023-04-03 22:13:42.674981+00'
         tags:
           type: array
-          description: The tags attached to the email. Returned by the retrieve endpoint when the email has tags; not returned by the list endpoint.
+          description: The tags attached to the email. Present when the email has tags.
           items:
             $ref: '#/components/schemas/Tag'
+    ListEmailsItem:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the email.
+          example: '4ef9a417-02e9-4d39-ad75-9611e0fcc33c'
+        message_id:
+          type: [string, "null"]
+          description: The Message-ID header value of the email.
+          example: '<202301010000.4ef9a417@email.example.com>'
+        to:
+          type: array
+          items:
+            type: string
+            description: The email addresses of the recipients.
+          example: ['delivered@resend.dev']
+        from:
+          type: string
+          description: The email address of the sender.
+          example: 'Acme <onboarding@resend.dev>'
+        created_at:
+          type: string
+          description: The date and time the email was created.
+          example: '2023-04-03 22:13:42.674981+00'
+        subject:
+          type: string
+          description: The subject line of the email.
+          example: 'Hello World'
+        bcc:
+          type: [array, "null"]
+          items:
+            type: string
+          description: The email addresses of the blind carbon copy recipients.
+        cc:
+          type: [array, "null"]
+          items:
+            type: string
+          description: The email addresses of the carbon copy recipients.
+        reply_to:
+          type: [array, "null"]
+          items:
+            type: string
+          description: The email addresses to which replies should be sent.
+        last_event:
+          type: [string, "null"]
+          description: The status of the email.
+          enum:
+            - bounced
+            - canceled
+            - clicked
+            - complained
+            - delivered
+            - delivery_delayed
+            - failed
+            - opened
+            - queued
+            - scheduled
+            - sent
+            - suppressed
+            - null
+          example: 'delivered'
+        scheduled_at:
+          type: [string, "null"]
+          description: The date and time the email is scheduled to be sent, or null when it was not scheduled.
+          example: '2023-04-03 22:13:42.674981+00'
     ListEmailsResponse:
       type: object
       properties:
@@ -4715,7 +4781,7 @@ components:
           type: array
           description: Array containing email information.
           items:
-            $ref: '#/components/schemas/Email'
+            $ref: '#/components/schemas/ListEmailsItem'
     GetEmailsMetricsResponse:
       type: object
       properties:
