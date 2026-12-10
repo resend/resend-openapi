@@ -411,7 +411,7 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "No email with this ID."
+          description: "No email with this ID, the email is older than the team's retention period, or the `after` or `before` cursor names an attachment that does not exist."
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
         '429':
@@ -456,7 +456,7 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "No email or attachment with this ID."
+          description: "No email with this ID, no attachment with this ID on that email, or the email is older than the team's retention period."
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
         '429':
