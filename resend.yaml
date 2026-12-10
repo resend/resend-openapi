@@ -7584,16 +7584,12 @@ components:
     AddContactToSegmentResponseSuccess:
       type: object
       properties:
-        object:
-          type: string
-          description: The object type.
-          example: contact_segment
-        contact_id:
+        id:
           type: string
           description: The ID of the contact.
-        segment_id:
+        audienceId:
           type: string
-          description: The ID of the segment.
+          description: The ID of the segment. The field keeps its audience name on the wire.
     ListContactSegmentsResponseSuccess:
       type: object
       properties:
@@ -7627,12 +7623,12 @@ components:
           type: string
           description: The object type.
           example: contact_segment
-        contact_id:
+        id:
           type: string
           description: The ID of the contact.
-        segment_id:
+        audienceId:
           type: string
-          description: The ID of the segment.
+          description: The ID of the segment. The field keeps its audience name on the wire.
         deleted:
           type: boolean
           description: Indicates whether the contact was successfully removed from the segment.
