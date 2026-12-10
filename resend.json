@@ -218,13 +218,23 @@
             "description": "The ID of the email."
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEmailOptions"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UpdateEmailOptions"
+                  "$ref": "#/components/schemas/UpdateEmailResponse"
                 }
               }
             }
@@ -256,7 +266,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Email"
+                  "$ref": "#/components/schemas/UpdateEmailResponse"
                 }
               }
             }
@@ -6926,10 +6936,28 @@
       },
       "UpdateEmailOptions": {
         "type": "object",
+        "required": [
+          "scheduled_at"
+        ],
         "properties": {
           "scheduled_at": {
             "type": "string",
             "description": "Schedule email to be sent later. The date should be in ISO 8601 format."
+          }
+        }
+      },
+      "UpdateEmailResponse": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "The type of object.",
+            "example": "email"
+          },
+          "id": {
+            "type": "string",
+            "description": "The ID of the updated email.",
+            "example": "4ef9a417-02e9-4d39-ad75-9611e0fcc33c"
           }
         }
       },
@@ -6976,7 +7004,10 @@
             "example": "4ef9a417-02e9-4d39-ad75-9611e0fcc33c"
           },
           "message_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The Message-ID header value of the email.",
             "example": "<202301010000.4ef9a417@email.example.com>"
           },
@@ -7006,37 +7037,55 @@
             "example": "Hello World"
           },
           "html": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The HTML body of the email.",
             "example": "Congrats on sending your <strong>first email</strong>!"
           },
           "text": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The plain text body of the email."
           },
           "bcc": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string"
             },
             "description": "The email addresses of the blind carbon copy recipients."
           },
           "cc": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string"
             },
             "description": "The email addresses of the carbon copy recipients."
           },
           "reply_to": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string"
             },
             "description": "The email addresses to which replies should be sent."
           },
           "last_event": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The status of the email.",
             "enum": [
               "bounced",
@@ -7050,7 +7099,8 @@
               "queued",
               "scheduled",
               "sent",
-              "suppressed"
+              "suppressed",
+              null
             ],
             "example": "delivered"
           }
@@ -10225,11 +10275,17 @@
             "description": "The alias of the template."
           },
           "from": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Sender email address. To include a friendly name, use the format \"Your Name <sender@domain.com>\"."
           },
           "subject": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Email subject."
           },
           "reply_to": {
@@ -10243,11 +10299,17 @@
             "description": "Reply-to email addresses."
           },
           "html": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The HTML version of the template."
           },
           "text": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "The plain text version of the template."
           },
           "variables": {
@@ -10262,7 +10324,10 @@
             "example": "2023-10-06 23:47:56.678+00"
           },
           "updated_at": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Timestamp indicating when the template was last updated.",
             "example": "2023-10-06 23:47:56.678+00"
           },
@@ -10321,7 +10386,10 @@
             "example": "2023-10-06 23:47:56.678+00"
           },
           "updated_at": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Timestamp indicating when the template was last updated.",
             "example": "2023-10-06 23:47:56.678+00"
           },
@@ -10798,7 +10866,10 @@
             "example": "Newsletter"
           },
           "description": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "A description of the topic."
           },
           "default_subscription": {
@@ -10851,7 +10922,10 @@
                   "description": "Name of the topic."
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the topic."
                 },
                 "default_subscription": {
@@ -11015,6 +11089,9 @@
               },
               {
                 "type": "number"
+              },
+              {
+                "type": "null"
               }
             ],
             "description": "The default value when the property is not set for a contact.",
@@ -11064,6 +11141,9 @@
                     },
                     {
                       "type": "number"
+                    },
+                    {
+                      "type": "null"
                     }
                   ],
                   "description": "The default value when the property is not set for a contact."
@@ -11233,7 +11313,10 @@
                   "description": "Name of the topic."
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "Description of the topic."
                 },
                 "subscription": {
@@ -11250,29 +11333,26 @@
         }
       },
       "UpdateContactTopicsOptions": {
-        "type": "object",
-        "required": [
-          "topics"
-        ],
-        "properties": {
-          "topics": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "The ID of the topic."
-                },
-                "subscription": {
-                  "type": "string",
-                  "enum": [
-                    "opt_in",
-                    "opt_out"
-                  ],
-                  "description": "The subscription status (opt_in or opt_out)."
-                }
-              }
+        "type": "array",
+        "description": "The topic subscriptions to update for the contact.",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "subscription"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "The ID of the topic."
+            },
+            "subscription": {
+              "type": "string",
+              "enum": [
+                "opt_in",
+                "opt_out"
+              ],
+              "description": "The subscription status (opt_in or opt_out)."
             }
           }
         }
@@ -11285,30 +11365,9 @@
             "description": "The object type.",
             "example": "contact_topics"
           },
-          "contact_id": {
+          "id": {
             "type": "string",
             "description": "The ID of the contact."
-          },
-          "topics": {
-            "type": "array",
-            "description": "Array of updated topic subscriptions.",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "The ID of the topic."
-                },
-                "subscription": {
-                  "type": "string",
-                  "enum": [
-                    "opt_in",
-                    "opt_out"
-                  ],
-                  "description": "The subscription status."
-                }
-              }
-            }
           }
         }
       },
