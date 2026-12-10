@@ -4574,6 +4574,8 @@ components:
         - id
     SendEmailResponse:
       type: object
+      required:
+        - id
       properties:
         id:
           type: string
@@ -4588,6 +4590,9 @@ components:
           description: Schedule email to be sent later. The date should be in ISO 8601 format.
     UpdateEmailResponse:
       type: object
+      required:
+        - object
+        - id
       properties:
         object:
           type: string
@@ -4605,6 +4610,10 @@ components:
           description: How long the link stays valid for, as a duration like `10m`, `2 hours`, or `1 day`. Defaults to `48h` and cannot exceed 48 hours.
     ShareEmailResponse:
       type: object
+      required:
+        - object
+        - id
+        - url
       properties:
         object:
           type: string
@@ -4620,6 +4629,21 @@ components:
           example: 'https://resend.com/shared?token=eyJhbGciOiJIUzI1NiJ9...'
     Email:
       type: object
+      required:
+        - object
+        - id
+        - to
+        - from
+        - created_at
+        - subject
+        - html
+        - text
+        - bcc
+        - cc
+        - reply_to
+        - last_event
+        - scheduled_at
+        - message_id
       properties:
         object:
           type: string
@@ -4700,8 +4724,57 @@ components:
           description: The tags attached to the email. Present when the email has tags.
           items:
             $ref: '#/components/schemas/Tag'
+        bounce:
+          type: object
+          description: The bounce details. Present only when `last_event` is `bounced`.
+          required:
+            - message
+            - type
+            - subType
+            - diagnosticCode
+          properties:
+            message:
+              type: [string, "null"]
+              description: The bounce message from the receiving server.
+            type:
+              type: [string, "null"]
+              description: The bounce type.
+              enum:
+                - Undetermined
+                - Transient
+                - Permanent
+                - null
+            subType:
+              type: [string, "null"]
+              description: The bounce subtype.
+              enum:
+                - Undetermined
+                - General
+                - NoEmail
+                - MailboxFull
+                - MessageTooLarge
+                - ContentRejected
+                - AttachmentRejected
+                - null
+            diagnosticCode:
+              type: array
+              items:
+                type: string
+              description: The diagnostic codes from the receiving server.
     ListEmailsItem:
       type: object
+      required:
+        - id
+        - to
+        - from
+        - created_at
+        - subject
+        - bcc
+        - cc
+        - reply_to
+        - last_event
+        - scheduled_at
+        - message_id
       properties:
         id:
           type: string
@@ -4768,6 +4841,10 @@ components:
           example: '2023-04-03 22:13:42.674981+00'
     ListEmailsResponse:
       type: object
+      required:
+        - object
+        - has_more
+        - data
       properties:
         object:
           type: string
@@ -4784,6 +4861,14 @@ components:
             $ref: '#/components/schemas/ListEmailsItem'
     GetEmailsMetricsResponse:
       type: object
+      required:
+        - object
+        - start_date
+        - end_date
+        - metrics
+        - dimensions
+        - granularity
+        - totals
       properties:
         object:
           type: string
