@@ -7756,8 +7756,52 @@ components:
           items:
             $ref: '#/components/schemas/LogSummary'
     AutomationStep:
+      description: >-
+        A step in an automation workflow. The `config` object varies based on the step `type`.
+        `send_email` and `contact_update` steps have their own schemas; the other step types share `AutomationGenericStep`.
+      oneOf:
+        - $ref: '#/components/schemas/AutomationSendEmailStep'
+        - $ref: '#/components/schemas/AutomationContactUpdateStep'
+        - $ref: '#/components/schemas/AutomationGenericStep'
+    AutomationSendEmailStep:
       type: object
-      description: A step in an automation workflow. The `config` object varies based on the step `type`.
+      description: A step that sends an email from a template.
+      required:
+        - key
+        - type
+        - config
+      properties:
+        key:
+          type: string
+          description: A unique key for this step within the automation graph.
+        type:
+          type: string
+          enum:
+            - send_email
+          description: The type of automation step.
+        config:
+          $ref: '#/components/schemas/AutomationSendEmailStepConfig'
+    AutomationContactUpdateStep:
+      type: object
+      description: A step that updates the contact the automation is running for.
+      required:
+        - key
+        - type
+        - config
+      properties:
+        key:
+          type: string
+          description: A unique key for this step within the automation graph.
+        type:
+          type: string
+          enum:
+            - contact_update
+          description: The type of automation step.
+        config:
+          $ref: '#/components/schemas/AutomationContactUpdateStepConfig'
+    AutomationGenericStep:
+      type: object
+      description: A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete` or `add_to_segment` step.
       required:
         - key
         - type
@@ -7770,42 +7814,34 @@ components:
           type: string
           enum:
             - trigger
-            - send_email
             - delay
             - wait_for_event
             - condition
-            - contact_update
             - contact_delete
             - add_to_segment
           description: The type of automation step.
         config:
+          type: object
+          additionalProperties: true
           description: >
             Configuration for the step. Shape depends on `type`:
             - **trigger**: `{ event_name: string }`
-            - **send_email**: `{ template: { id: string, variables?: object }, subject?: string, from?: string, reply_to?: string, topic_id?: string }`. See `AutomationSendEmailStepConfig`.
             - **delay**: `{ duration: string }` — a human-readable duration (e.g. `"30 minutes"`)
             - **wait_for_event**: `{ event_name: string, timeout?: string, filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `"1 hour"`)
             - **condition**: A rule tree with `type` (`rule`, `and`, `or`), `field`, `operator`, and `value`
-            - **contact_update**: `{ first_name?: string|VariableRef, last_name?: string|VariableRef, unsubscribed?: boolean|VariableRef, properties?: object }`. See `AutomationContactUpdateStepConfig`.
             - **contact_delete**: `{}`
             - **add_to_segment**: `{ segment_id: string }`
-          anyOf:
-            - $ref: '#/components/schemas/AutomationSendEmailStepConfig'
-            - $ref: '#/components/schemas/AutomationContactUpdateStepConfig'
-            - type: object
-              title: Other step config
-              description: Configuration for `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete` and `add_to_segment` steps, as described above.
     VariableRef:
       type: object
-      title: Variable reference
       description: >-
-        A path to data that the automation reads when the step runs.
-        `event.<field>` reads a field of the event `payload`,
-        `contact.<field>` reads a field of the contact, and
-        `wait_events.<event>.<field>` reads a field of an event received by a `wait_for_event` step.
-        `var` is not the name of a template variable and not a fixed value.
+        A path to data that the automation reads when the step runs. Use it in place of a fixed value.
+        `event.<field>` reads a field of the event that triggered the automation: an event sent with
+        `payload: { "firstName": "Ana" }` is read as `event.firstName`, not `event.payload.firstName` or `payload.firstName`.
+        `contact.<field>` reads a field of the contact, for example `contact.first_name`.
+        `wait_events.<event name>.<field>` reads a field of an event received by a `wait_for_event` step,
+        for example `wait_events.order.paid.amount` for the event `order.paid`.
         A path that does not start with `event.`, `contact.` or `wait_events.` (for example `firstName` or `payload.firstName`) is rejected with a 422.
-        No other keys are allowed, so a `fallback` next to `var` is also rejected; set fallbacks on the template variable instead.
+        No other keys are allowed next to `var`; `{ "var": "event.firstName", "fallback": "there" }` is also rejected with a 422.
       required:
         - var
       additionalProperties: false
@@ -7818,19 +7854,18 @@ components:
       example:
         var: event.firstName
     TemplateVariableValue:
-      title: Template variable value
       description: >-
-        The value of one template variable in a `send_email` step. The key in `variables` is the name of the template variable.
-        To read the value from data when the step runs, pass `{ "var": "<path>" }`, where the path starts with `event.`, `contact.` or `wait_events.`
-        (see `VariableRef`). Any other object with a `var` key is rejected with a 422.
+        The value of one template variable in a `send_email` step. The key in `variables` is the name of the template variable; the value says where its data comes from.
+        To read the value from data when the step runs, pass `{ "var": "<path>" }`, where the path starts with `event.`, `contact.` or `wait_events.` (see `VariableRef`).
+        `var` is a path to data, not the name of the template variable and not a fixed value.
         To send a fixed value, pass it directly, for example `"plan": "pro"`.
+        Any other object with a `var` key is rejected with a 422. To use a fallback, set it on the template variable, not here.
+        A `{ "var": ... }` nested inside a fixed object or array is not resolved; it is sent as is.
       oneOf:
-        - type: string
-        - type: number
-        - type: boolean
+        - type: [string, number, boolean]
         - $ref: '#/components/schemas/VariableRef'
         - type: object
-          title: Literal object
+          title: Fixed object
           description: A fixed object of string, number or boolean values. It must not have a `var` key.
           not:
             required:
@@ -7838,29 +7873,20 @@ components:
             properties:
               var: {}
           additionalProperties:
-            oneOf:
-              - type: string
-              - type: number
-              - type: boolean
+            type: [string, number, boolean]
         - type: array
-          title: Literal array
+          title: Fixed array
           description: A fixed list of strings, numbers, booleans, or objects of those values.
           items:
             oneOf:
-              - type: string
-              - type: number
-              - type: boolean
+              - type: [string, number, boolean]
               - type: object
                 additionalProperties:
-                  oneOf:
-                    - type: string
-                    - type: number
-                    - type: boolean
+                  type: [string, number, boolean]
       example:
         var: event.firstName
     AutomationSendEmailStepConfig:
       type: object
-      title: Send email step config
       description: Configuration for a `send_email` step.
       required:
         - template
@@ -7896,11 +7922,9 @@ components:
           description: The reply-to email address.
         topic_id:
           type: string
-          format: uuid
           description: The ID of the topic the email belongs to.
     AutomationContactUpdateStepConfig:
       type: object
-      title: Contact update step config
       description: >-
         Configuration for a `contact_update` step. Each field takes a fixed value or a `VariableRef`
         (`{ "var": "<path>" }` with a path that starts with `event.`, `contact.` or `wait_events.`).
