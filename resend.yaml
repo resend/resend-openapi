@@ -7460,11 +7460,13 @@ components:
           enum:
             - string
             - number
+            - boolean
           description: The property type.
         fallback_value:
           oneOf:
             - type: string
             - type: number
+            - type: boolean
           description: The default value to use when the property is not set for a contact. Must match the type specified in the type field.
     CreateContactPropertyResponseSuccess:
       type: object
@@ -7500,6 +7502,7 @@ components:
           oneOf:
             - type: string
             - type: number
+            - type: boolean
             - type: 'null'
           description: The default value when the property is not set for a contact.
           example: Acme Corp
@@ -7536,6 +7539,7 @@ components:
                 oneOf:
                   - type: string
                   - type: number
+                  - type: boolean
                   - type: 'null'
                 description: The default value when the property is not set for a contact.
               created_at:
@@ -7549,6 +7553,7 @@ components:
           oneOf:
             - type: string
             - type: number
+            - type: boolean
           description: The default value to use when the property is not set for a contact. Must match the type of the property.
     UpdateContactPropertyResponseSuccess:
       type: object
