@@ -7941,6 +7941,7 @@ components:
             - contact_update
             - contact_delete
             - add_to_segment
+            - skip_repeats
           description: The type of automation step.
         config:
           type: object
@@ -7954,6 +7955,7 @@ components:
             - **contact_update**: `{ first_name?: string|object, last_name?: string|object, unsubscribed?: boolean|object, properties?: object }`
             - **contact_delete**: `{}`
             - **add_to_segment**: `{ segment_id: string }`
+            - **skip_repeats**: `{ skip: "always" }` or `{ skip: "for", duration: string }`. Ends the run as `skipped` if the contact already went through this step. With `for`, that means within `duration` (`"1 hour"` to `"90 days"`). With `always`, within 180 days, and each skipped run restarts the 180 days.
     AutomationStepResponse:
       type: object
       description: A step as returned when retrieving an automation.
@@ -7972,6 +7974,7 @@ components:
             - contact_update
             - contact_delete
             - add_to_segment
+            - skip_repeats
           description: The type of automation step.
         config:
           type: object
@@ -7979,6 +7982,7 @@ components:
             Configuration for the step. Shape depends on `type`.
             For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `"30 minutes"`).
             For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration.
+            For `skip_repeats` steps, config contains `{ skip: "always" }` or `{ skip: "for", duration: string }` where `duration` is a human-readable duration.
     AutomationConnection:
       type: object
       description: A connection between two steps in the automation graph.
@@ -8227,6 +8231,7 @@ components:
             - contact_update
             - contact_delete
             - add_to_segment
+            - skip_repeats
           description: The type of automation step.
         status:
           type: string
@@ -8271,7 +8276,7 @@ components:
           description: The current status of the automation run. `cancelled` runs were stopped on purpose, `skipped` runs ended on their own.
         status_reason:
           type: string
-          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.
+          description: The reason behind the run's status, for example `missing_variable`, `contact_deleted` or `skip_repeats`. Only present on `failed` and `skipped` runs.
           example: missing_variable
         started_at:
           type: [string, "null"]
@@ -8308,7 +8313,7 @@ components:
           description: The current status of the automation run. `cancelled` runs were stopped on purpose, `skipped` runs ended on their own.
         status_reason:
           type: string
-          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.
+          description: The reason behind the run's status, for example `missing_variable`, `contact_deleted` or `skip_repeats`. Only present on `failed` and `skipped` runs.
           example: missing_variable
         started_at:
           type: [string, "null"]
