@@ -384,6 +384,19 @@ paths:
             type: string
             maxLength: 256
           description: A unique identifier for the request to ensure emails are only sent once. [Learn more](https://resend.com/docs/dashboard/emails/idempotency-keys)
+        - in: header
+          name: x-batch-validation
+          required: false
+          schema:
+            type: string
+            enum:
+              - strict
+              - permissive
+            default: strict
+          description: >-
+            How the batch handles invalid emails. `strict` fails the whole batch
+            on the first invalid email. `permissive` sends the valid emails and
+            lists the invalid ones in `errors`.
       requestBody:
         content:
           application/json:
@@ -394,6 +407,12 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateBatchEmailsResponse'
+        '202':
+          description: In `permissive` mode, at least one email failed validation. `errors` lists them, and the other emails were sent.
           content:
             application/json:
               schema:
@@ -5470,15 +5489,34 @@ components:
               description: The rate-limit window, e.g. `'1000ms'`.
     CreateBatchEmailsResponse:
       type: object
+      required:
+        - data
       properties:
         data:
           type: array
           items:
             type: object
+            required:
+              - id
             properties:
               id:
                 type: string
                 description: The ID of the sent email.
+        errors:
+          type: array
+          description: The emails that failed validation. Present only in `permissive` mode.
+          items:
+            type: object
+            required:
+              - index
+              - message
+            properties:
+              index:
+                type: integer
+                description: The position of the email in the request array, starting at 0.
+              message:
+                type: string
+                description: Why the email failed validation.
     DomainCapabilities:
       type: object
       description: Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
