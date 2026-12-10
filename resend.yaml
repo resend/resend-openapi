@@ -4677,6 +4677,15 @@ components:
             - suppressed
             - null
           example: 'delivered'
+        scheduled_at:
+          type: [string, "null"]
+          description: The date and time the email is scheduled to be sent, or null when it was not scheduled.
+          example: '2023-04-03 22:13:42.674981+00'
+        tags:
+          type: array
+          description: The tags attached to the email. Returned by the retrieve endpoint when the email has tags; not returned by the list endpoint.
+          items:
+            $ref: '#/components/schemas/Tag'
     ListEmailsResponse:
       type: object
       properties:
@@ -4951,6 +4960,10 @@ components:
     CreateDomainResponse:
       type: object
       properties:
+        object:
+          type: string
+          description: The object type.
+          example: domain
         id:
           type: string
           description: The ID of the domain.
@@ -5346,6 +5359,10 @@ components:
     CreateApiKeyResponse:
       type: object
       properties:
+        object:
+          type: string
+          description: The object type.
+          example: api_key
         id:
           type: string
           description: The ID of the API key.
@@ -5963,12 +5980,12 @@ components:
                 description: Name of the broadcast.
                 example: November announcements
               audience_id:
-                type: string
+                type: [string, "null"]
                 description: Deprecated. Use segment_id instead.
                 example: 78261eea-8f8b-4381-83c6-79fa7120f1cf
                 deprecated: true
               segment_id:
-                type: string
+                type: [string, "null"]
                 description: Unique identifier of the segment this broadcast will be sent to.
                 example: 78261eea-8f8b-4381-83c6-79fa7120f1cf
               status:
@@ -5980,11 +5997,11 @@ components:
                 description: Timestamp indicating when the broadcast was created.
                 example: "2023-10-06 22:59:55.977+00"
               scheduled_at:
-                type: string
+                type: [string, "null"]
                 description: Timestamp indicating when the broadcast is scheduled to be sent.
                 example: "2023-10-06 22:59:55.977+00"
               sent_at:
-                type: string
+                type: [string, "null"]
                 description: Timestamp indicating when the broadcast was sent.
                 example: "2023-10-06 22:59:55.977+00"
               topic_id:
@@ -5994,6 +6011,10 @@ components:
     GetBroadcastResponseSuccess:
       type: object
       properties:
+        object:
+          type: string
+          description: The object type.
+          example: broadcast
         id:
           type: string
           description: Unique identifier for the broadcast.
@@ -6010,20 +6031,20 @@ components:
           type: [string, "null"]
           description: Unique identifier of the segment this broadcast will be sent to.
         from:
-          type: string
+          type: [string, "null"]
           description: The email address of the sender.
           example: 'Acme <onboarding@resend.dev>'
         subject:
-          type: string
+          type: [string, "null"]
           description: The subject line of the email.
           example: 'Hello World'
         reply_to:
-          type: array
+          type: [array, "null"]
           items:
             type: string
           description: The email addresses to which replies should be sent.
         preview_text:
-          type: string
+          type: [string, "null"]
           description: The preview text of the email.
           example: 'Here are our announcements'
         status:
@@ -6035,11 +6056,11 @@ components:
           description: Timestamp indicating when the broadcast was created.
           example: "2023-10-06 22:59:55.977+00"
         scheduled_at:
-          type: string
+          type: [string, "null"]
           description: Timestamp indicating when the broadcast is scheduled to be sent.
           example: "2023-10-06 22:59:55.977+00"
         sent_at:
-          type: string
+          type: [string, "null"]
           description: Timestamp indicating when the broadcast was sent.
           example: "2023-10-06 22:59:55.977+00"
         text:
@@ -6125,6 +6146,10 @@ components:
     SendBroadcastResponseSuccess:
       type: object
       properties:
+        object:
+          type: string
+          description: The object type.
+          example: broadcast
         id:
           type: string
           description: The ID of the broadcast.
@@ -6392,10 +6417,62 @@ components:
             type: string
           description: The recipient addresses the email was forwarded for, taken from the `for` clause of the message's `Received` headers.
           example: ['forwarded@example.com']
+        authentication:
+          type: [object, "null"]
+          description: The SPF, DKIM and DMARC verdicts for the email, or null for emails received before verdicts were recorded.
+          properties:
+            spf:
+              type: string
+              enum:
+                - pass
+                - fail
+                - gray
+                - processing_failed
+                - disabled
+                - unknown
+              description: The SPF verdict.
+            dkim:
+              type: string
+              enum:
+                - pass
+                - fail
+                - gray
+                - processing_failed
+                - disabled
+                - unknown
+              description: The DKIM verdict.
+            dmarc:
+              type: string
+              enum:
+                - pass
+                - fail
+                - gray
+                - processing_failed
+                - disabled
+                - unknown
+              description: The DMARC verdict.
+        raw:
+          type: [object, "null"]
+          description: A signed link to download the raw message, or null when the raw message is not available.
+          properties:
+            download_url:
+              type: string
+              description: A signed URL to the raw message (.eml).
+            expires_at:
+              type: string
+              format: date-time
+              description: When the download URL expires.
         html:
           type: [string, "null"]
           description: The HTML content of the email.
           example: '<p>Email content</p>'
+        html_format:
+          type: string
+          enum:
+            - data_uri
+            - cid
+          description: How inline images appear in `html`, as base64 `data:` URIs or as `cid:` references.
+          example: data_uri
         text:
           type: [string, "null"]
           description: The plain text content of the email.
@@ -6428,7 +6505,7 @@ components:
                 type: string
                 description: The MIME type of the attachment.
               content_id:
-                type: string
+                type: [string, "null"]
                 description: The content ID for inline attachments.
               content_disposition:
                 type: [string, "null"]
@@ -6517,7 +6594,7 @@ components:
                       type: string
                       description: The MIME type of the attachment.
                     content_id:
-                      type: string
+                      type: [string, "null"]
                       description: The content ID for inline attachments.
                     content_disposition:
                       type: [string, "null"]
@@ -6527,7 +6604,7 @@ components:
                         - null
                       description: How the attachment should be displayed.
                     size:
-                      type: integer
+                      type: [integer, "null"]
                       description: Size of the attachment in bytes.
     CreateWebhookRequest:
       type: object
@@ -6586,8 +6663,11 @@ components:
           example: ['email.sent', 'email.delivered']
         status:
           type: string
+          enum:
+            - enabled
+            - disabled
           description: The status of the webhook.
-          example: 'enabled'
+          example: enabled
         created_at:
           type: string
           description: Timestamp indicating when the webhook was created.
@@ -6630,8 +6710,11 @@ components:
                 example: ['email.sent']
               status:
                 type: string
+                enum:
+                  - enabled
+                  - disabled
                 description: The status of the webhook.
-                example: 'enabled'
+                example: enabled
               created_at:
                 type: string
                 description: Timestamp indicating when the webhook was created.
@@ -6853,12 +6936,13 @@ components:
             - type: object
             - type: array
               items: {}
+            - type: 'null'
         created_at:
           type: string
           description: Timestamp indicating when the variable was created.
           example: '2023-10-06 23:47:56.678+00'
         updated_at:
-          type: string
+          type: [string, "null"]
           description: Timestamp indicating when the variable was last updated.
           example: '2023-10-06 23:47:56.678+00'
       required:
@@ -6971,7 +7055,7 @@ components:
           description: Timestamp indicating when the template was last updated.
           example: '2023-10-06 23:47:56.678+00'
         alias:
-          type: string
+          type: [string, "null"]
           description: The alias of the template.
     CreateTemplateRequest:
       type: object
@@ -7174,6 +7258,10 @@ components:
           type: string
           description: The ID of the segment.
           example: 78261eea-8f8b-4381-83c6-79fa7120f1cf
+        name:
+          type: string
+          description: The name of the segment.
+          example: Registered Users
         object:
           type: string
           description: The object type of the response.
@@ -7644,6 +7732,10 @@ components:
                   - opt_in
                   - opt_out
                 description: The subscription status for this topic.
+              created_at:
+                type: string
+                description: Timestamp indicating when the topic was created.
+                example: '2023-10-06 23:47:56.678+00'
     UpdateContactTopicsOptions:
       type: array
       description: The topic subscriptions to update for the contact.
@@ -7906,7 +7998,7 @@ components:
           description: The date and time the automation was created.
           example: '2023-10-06 23:47:56.678+00'
         updated_at:
-          type: string
+          type: [string, "null"]
           description: The date and time the automation was last updated.
           example: '2023-10-06 23:47:56.678+00'
         steps:
@@ -7940,7 +8032,7 @@ components:
           description: The date and time the automation was created.
           example: '2023-10-06 23:47:56.678+00'
         updated_at:
-          type: string
+          type: [string, "null"]
           description: The date and time the automation was last updated.
           example: '2023-10-06 23:47:56.678+00'
     ListAutomationsResponse:
