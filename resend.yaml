@@ -734,6 +734,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domain'
+  /domains/{domain_id}/connect-link:
+    get:
+      operationId: domains/get-connect-link
+      tags:
+        - Domains
+      summary: Retrieve a Domain Connect link
+      description: >-
+        Returns a Domain Connect link for a domain. The link opens the domain's
+        DNS provider, where the domain owner signs in and approves the records
+        Resend needs. When Domain Connect can't set up the domain at its DNS
+        provider, the response has `supported: false` and no links.
+      parameters:
+        - name: domain_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the domain.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DomainConnectLinkResponse'
   /domains/claim:
     post:
       operationId: domains/create-claim
@@ -5369,6 +5394,47 @@ components:
           type: string
           description: The ID of the domain.
           example: 'd91cd9bd-1176-453e-8fc1-35364d380206'
+    DomainConnectLinkResponse:
+      type: object
+      required:
+        - object
+        - supported
+      properties:
+        object:
+          type: string
+          description: The type of object.
+          example: 'connect_link'
+        supported:
+          type: boolean
+          description: Whether Domain Connect can set up the domain at its DNS provider.
+          example: true
+        dns_provider:
+          type: string
+          description: The name of the domain's DNS provider. Only present when `supported` is `true`.
+          example: 'Cloudflare'
+        links:
+          type: array
+          description: The Domain Connect links. Only present when `supported` is `true`.
+          items:
+            $ref: '#/components/schemas/DomainConnectLink'
+    DomainConnectLink:
+      type: object
+      required:
+        - purpose
+        - url
+      properties:
+        purpose:
+          type: string
+          enum: [mail, tracking]
+          description: >-
+            What the link sets up. `mail` adds the domain's DNS records.
+            `tracking` allows the SSL certificate for the domain's tracking
+            subdomain.
+          example: 'mail'
+        url:
+          type: string
+          description: The URL that opens the DNS provider to approve the records.
+          example: 'https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/resend.com/services/mail-send-and-receive-hybrid/apply?domain=example.com'
     ListDomainsResponse:
       type: object
       properties:
