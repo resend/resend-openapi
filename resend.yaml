@@ -1052,6 +1052,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PublishTemplateResponseSuccess'
+        '422':
+          description: >-
+            The new version would break a live automation that sends this
+            template: an enabled or draining automation whose active version
+            has a send email step that uses the template by ID or alias. Only
+            problems the current published version does not already have block
+            the publish. Nothing is published and the template keeps its
+            current version. The message gives the number of automations it
+            would break and names up to five of them (name and ID), each with
+            the step and what breaks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                name: validation_error
+                statusCode: 422
+                message: 'This template version would break 1 live automation. "Welcome series" (c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd), step "send_welcome": The template variable "MANAGE_EMAIL_URL" has no fallback value and is not set in the step.'
   /templates/{id}/duplicate:
     post:
       operationId: templates/duplicate
@@ -2387,6 +2405,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PatchAutomationResponse'
+        '422':
+          description: >-
+            Turning the automation on would break it. A status-only update
+            from `disabled` or `draining` to `enabled` checks every send email
+            step against the current published version of its template, the
+            same checks a send email makes. Each failing step is listed in the
+            message as `Step "<key>": <message>`. The automation stays in its
+            current status. An update from `enabled` to `enabled` skips these
+            checks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                name: validation_error
+                statusCode: 422
+                message: 'Step "send_welcome": The template variable "MANAGE_EMAIL_URL" has no fallback value and is not set in the step.'
     delete:
       operationId: automations/remove
       tags:
@@ -7285,6 +7320,22 @@ components:
                   - enabled
                   - draining
                 description: The current status of the resource that uses this one.
+    ValidationError:
+      type: object
+      description: Returned when the request is well formed but can't be processed as sent.
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 422
+        name:
+          type: string
+          enum:
+            - validation_error
+          description: The error name.
+        message:
+          type: string
+          description: Explains what is wrong with the request.
     PublishTemplateResponseSuccess:
       type: object
       properties:
