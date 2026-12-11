@@ -7223,13 +7223,13 @@ components:
                 description: The ID of the attachment.
               filename:
                 type: [string, "null"]
-                description: The filename of the attachment.
+                description: The filename of the attachment, or null when it has none.
               content_type:
                 type: string
                 description: The MIME type of the attachment.
               content_id:
                 type: [string, "null"]
-                description: The content ID for inline attachments.
+                description: The content ID for inline attachments, or null when the attachment has none.
               content_disposition:
                 type: [string, "null"]
                 description: The `Content-Disposition` value from the received message, usually `inline` or `attachment`, or null when the message has none.
@@ -7330,13 +7330,13 @@ components:
                       description: The ID of the attachment.
                     filename:
                       type: [string, "null"]
-                      description: The filename of the attachment.
+                      description: The filename of the attachment, or null when it has none.
                     content_type:
                       type: string
                       description: The MIME type of the attachment.
                     content_id:
                       type: [string, "null"]
-                      description: The content ID for inline attachments.
+                      description: The content ID for inline attachments, or null when the attachment has none.
                     content_disposition:
                       type: [string, "null"]
                       description: The `Content-Disposition` value from the received message, usually `inline` or `attachment`, or null when the message has none.
