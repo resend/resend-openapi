@@ -5425,7 +5425,7 @@ components:
       properties:
         purpose:
           type: string
-          enum: [mail, forge, tracking]
+          enum: [mail, tracking]
           description: >-
             What the link sets up. `mail` adds the domain's DNS records.
             `tracking` allows the SSL certificate for the domain's tracking
