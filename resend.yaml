@@ -1054,15 +1054,11 @@ paths:
                 $ref: '#/components/schemas/PublishTemplateResponseSuccess'
         '422':
           description: >-
-            The new version would break a live automation: an enabled
-            automation, or a draining one with runs still in progress, whose
-            published version has a send email step that uses this template by
-            ID or alias. Problems the current template version already has do
-            not block the publish. Nothing is published and the template keeps
-            its current version. The message gives the number of automations
-            it would break. It names up to five of them by name and ID, each
-            with the first failing step and the problem. More than five ends
-            with `Plus <n> more.`
+            The new version would break a live automation (enabled, or
+            draining with runs in progress) that sends this template. Only new
+            problems block. Nothing is published. The message counts the
+            broken automations and names up to five, each with its first
+            failing step.
           content:
             application/json:
               schema:
@@ -2408,14 +2404,10 @@ paths:
                 $ref: '#/components/schemas/PatchAutomationResponse'
         '422':
           description: >-
-            Turning the automation on would break it. Setting `status` to
-            `enabled` on a `disabled` or `draining` automation, without sending
-            `steps` and `connections`, checks every send email step against the
-            current published version of its template, with the same checks as
-            sending an email. A missing or unpublished template also fails. The
-            message names the first failing step as `Step "<key>": <message>`.
-            The automation keeps its current status. An automation that is
-            already `enabled` skips these checks.
+            A send email step would fail when turning on a `disabled` or
+            `draining` automation without sending `steps` and `connections`.
+            Each step is checked against its template's published version. The
+            message names the first failing step. The status does not change.
           content:
             application/json:
               schema:
@@ -8189,9 +8181,8 @@ components:
             - enabled
             - disabled
           description: >-
-            The status of the automation. Setting `enabled` on a disabled or
-            draining automation first checks its send email steps and returns
-            a 422 if one fails.
+            The status of the automation. Setting `enabled` checks the send
+            email steps first.
         steps:
           type: array
           minItems: 1
