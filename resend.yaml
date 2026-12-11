@@ -1604,7 +1604,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`validation_error` when the `from` domain is `resend.dev` or not verified, or the API key may not send from it."
+          description: "`validation_error` when the `from` domain is `resend.dev`, when it is not verified, or when `send` is `true` and the team is over its contacts quota."
           content:
             application/json:
               schema:
@@ -1622,9 +1622,9 @@ paths:
                     validation_error: '#/components/schemas/ValidationError'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "The segment or topic does not exist."
+          description: "The `segment_id` or `topic_id` names a segment or topic that does not exist."
         '422':
-          description: "The request is well formed but a value is invalid."
+          description: "`missing_required_field` when a required field is missing. `validation_error` when a value is invalid, or when `send` is `true` and the segment has no contacts to send to or has an `@example.com` contact."
           content:
             application/json:
               schema:
@@ -1706,7 +1706,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`validation_error` when the broadcast is not a draft or scheduled."
+          description: "`validation_error` when the broadcast is neither a draft nor scheduled."
           content:
             application/json:
               schema:
@@ -1798,7 +1798,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`validation_error` when the broadcast is not a draft, or when the `from` domain is `resend.dev` or not verified, or the API key may not send from it."
+          description: "`validation_error` when the broadcast is not a draft, when the `from` domain is `resend.dev`, or when it is not verified."
           content:
             application/json:
               schema:
@@ -1816,9 +1816,10 @@ paths:
                     validation_error: '#/components/schemas/ValidationError'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "No broadcast with this ID, or the segment or topic does not exist."
+          description: "No broadcast with this ID, or the `segment_id` or `topic_id` names a segment or topic that does not exist."
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+          description: "`validation_error` when a value is invalid, when the request sets `html` or `text` on a broadcast made in the dashboard editor, or when the broadcast has no `from` or `segment_id` after the update."
         '429':
           $ref: '#/components/responses/TooManyRequests'
         '451':
@@ -1858,10 +1859,11 @@ paths:
                 $ref: '#/components/schemas/SendBroadcastResponseSuccess'
         '400':
           $ref: '#/components/responses/BadRequest'
+          description: "`validation_error` when the request is malformed, or when the domain of a sending-only API key is not verified."
         '401':
-          $ref: '#/components/responses/Unauthorized'
+          $ref: '#/components/responses/SendUnauthorized'
         '403':
-          description: "`validation_error` when the `from` domain is `resend.dev` or not verified, or the API key may not send from it, or when the team is over its contacts quota."
+          description: "`validation_error` when the `from` domain is `resend.dev`, when it is not verified, when the API key may not send from it, or when the team is over its contacts quota."
           content:
             application/json:
               schema:
@@ -1879,9 +1881,10 @@ paths:
                     validation_error: '#/components/schemas/ValidationError'
         '404':
           $ref: '#/components/responses/NotFound'
-          description: "No broadcast with this ID, or the broadcast's segment or topic does not exist."
+          description: "No broadcast with this ID, or the broadcast's `segment_id` or `topic_id` names a segment or topic that does not exist."
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+          description: "`validation_error` when a value is invalid, when the broadcast is not a draft, when it has no `from`, `subject`, segment or content, or when its segment has no contacts to send to or has an `@example.com` contact."
         '429':
           $ref: '#/components/responses/TooManyRequests'
         '451':
@@ -1924,7 +1927,7 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
-          description: "`validation_error` when the broadcast is not queued or scheduled."
+          description: "`validation_error` when the broadcast is neither queued nor scheduled."
           content:
             application/json:
               schema:
@@ -7221,7 +7224,7 @@ components:
                   - Transient
                   - Undetermined
                   - null
-                description: The type of bounce, or null when it is not known. Only present when `type` is `bounced`.
+                description: The type of bounce. Only present when `type` is `bounced`. The response uses capitalized values, while the `bounce_type` query filter takes lowercase ones.
               clicked_links:
                 type: array
                 description: The links this recipient clicked. Only present when `type` is `clicked`.
