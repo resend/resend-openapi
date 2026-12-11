@@ -743,8 +743,8 @@ paths:
       description: >-
         Returns a Domain Connect link for a domain. The link opens the domain's
         DNS provider, where the domain owner signs in and approves the records
-        Resend needs. When the DNS provider doesn't support Domain Connect, the
-        response has `supported: false` and no links.
+        Resend needs. When Domain Connect can't set up the domain at its DNS
+        provider, the response has `supported: false` and no links.
       parameters:
         - name: domain_id
           in: path
@@ -5406,7 +5406,7 @@ components:
           example: 'connect_link'
         supported:
           type: boolean
-          description: Whether the domain's DNS provider supports Domain Connect.
+          description: Whether Domain Connect can set up the domain at its DNS provider.
           example: true
         dns_provider:
           type: string
