@@ -1054,11 +1054,10 @@ paths:
                 $ref: '#/components/schemas/PublishTemplateResponseSuccess'
         '422':
           description: >-
-            The new version would break a live automation (enabled, or
-            draining with runs in progress) that sends this template. Only new
-            problems block. Nothing is published. The message counts the
-            broken automations and names up to five, each with its first
-            failing step.
+            The ID or alias is not valid, the template has no HTML or has
+            broken syntax, or the new version would break a live automation
+            (enabled, or draining with runs in progress) that sends it. Only
+            new problems block. Nothing is published.
           content:
             application/json:
               schema:
@@ -2404,10 +2403,11 @@ paths:
                 $ref: '#/components/schemas/PatchAutomationResponse'
         '422':
           description: >-
-            A send email step would fail when turning on a `disabled` or
-            `draining` automation without sending `steps` and `connections`.
-            Each step is checked against its template's published version. The
-            message names the first failing step. The status does not change.
+            The body or graph is not valid, a step uses a segment, topic,
+            contact property or template that can't be used, the graph is
+            edited while the automation is enabled, or turning on a `disabled`
+            or `draining` automation would make a send email step fail.
+            Nothing changes.
           content:
             application/json:
               schema:
