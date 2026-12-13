@@ -914,6 +914,40 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteApiKeyResponse'
+  /oauth/register:
+    post:
+      operationId: oauth/register
+      tags:
+        - OAuth
+      summary: Register an OAuth client
+      description: Dynamically register a public or confidential OAuth client for the authorization code + PKCE flow (RFC 7591). No API key is required. Rate-limited to 20 registrations per hour per IP address.
+      externalDocs:
+        url: https://resend.com/docs/api-reference/oauth/register
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterOAuthClientRequest'
+      responses:
+        '2XX':
+          description: The registered client metadata and issued client ID. A confidential client's secret is returned only once; store it securely.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterOAuthClientResponse'
+        '4XX':
+          description: An OAuth error, including invalid client metadata, invalid scope, or registration rate limiting.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
   /oauth/grants:
     get:
       operationId: oauth/list-grants
@@ -5591,6 +5625,76 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/OAuthGrant'
+    RegisterOAuthClientRequest:
+      type: object
+      required:
+        - client_name
+        - redirect_uris
+      properties:
+        client_name:
+          type: string
+          maxLength: 200
+          description: A human-readable name for the client.
+          example: Example OAuth Client
+        redirect_uris:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 2048
+          description: Allowed redirect URIs. HTTPS and private-use URI schemes are supported; HTTP is allowed only for loopback addresses. Fragments and file, ftp, data, javascript, blob, about, and vbscript schemes are rejected.
+          example: ['http://127.0.0.1/oauth/callback']
+        grant_types:
+          type: array
+          items:
+            type: string
+            enum: [authorization_code, refresh_token]
+          description: Must include authorization_code.
+          default: [authorization_code, refresh_token]
+        response_types:
+          type: array
+          items:
+            type: string
+            enum: [code]
+          description: Only code is supported. Validated if present but not stored; the response always echoes back [code].
+          default: [code]
+        scope:
+          type: string
+          description: Space-delimited supported scopes. If omitted, the client is registered with every supported scope.
+          example: emails:send
+        token_endpoint_auth_method:
+          type: string
+          default: none
+          description: Use none for a public client (PKCE only), or client_secret_basic or client_secret_post for a confidential client that receives a client_secret. PKCE is required on every authorization code exchange.
+        client_uri:
+          type: string
+          description: A URL for the client's homepage. Echoed back, not otherwise used.
+        logo_uri:
+          type: string
+          description: A URL for the client's logo, shown on the consent screen.
+    RegisterOAuthClientResponse:
+      allOf:
+        - $ref: '#/components/schemas/RegisterOAuthClientRequest'
+        - type: object
+          required:
+            - client_id
+          properties:
+            client_id:
+              type: string
+              description: The issued OAuth client ID.
+              example: '550e8400-e29b-41d4-a716-446655440000'
+            client_id_issued_at:
+              type: integer
+              description: Unix time at which the client ID was issued.
+              example: 1750000000
+            client_secret:
+              type: string
+              description: Returned only once for a confidential client. Resend stores a hash and cannot show the secret again.
+            client_secret_expires_at:
+              type: integer
+              enum: [0]
+              description: Returned for a confidential client. Always 0; the secret does not expire.
     OAuthGrant:
       type: object
       properties:
