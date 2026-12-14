@@ -4571,7 +4571,7 @@ components:
         maximum: 100
       description: >-
         Number of items to return. Starting March 9, 2027, this endpoint
-        returns 100 items by default; until then, a request without `limit`
+        returns 20 items by default; until then, a request without `limit`
         returns all items. Always pass `limit` and use `after` to page through
         the results. See https://resend.com/docs/api-reference/pagination
     PaginationAfter:
