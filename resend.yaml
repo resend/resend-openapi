@@ -2369,7 +2369,12 @@ paths:
               - enabled
               - disabled
               - draining
-          description: Filter automations by status.
+          description: |
+            Filter automations by status.
+
+            - `enabled`: the automation is on, and new runs start when its trigger event is received.
+            - `disabled`: the automation is off, and no runs start or are in progress.
+            - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends.
         - $ref: '#/components/parameters/PaginationLimit'
         - $ref: '#/components/parameters/PaginationAfter'
         - $ref: '#/components/parameters/PaginationBefore'
@@ -8338,7 +8343,12 @@ components:
             - enabled
             - disabled
             - draining
-          description: The current status of the automation.
+          description: |
+            The current status of the automation.
+
+            - `enabled`: the automation is on, and new runs start when its trigger event is received.
+            - `disabled`: the automation is off, and no runs start or are in progress.
+            - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends.
         created_at:
           type: string
           description: The date and time the automation was created.
@@ -8372,7 +8382,12 @@ components:
             - enabled
             - disabled
             - draining
-          description: The current status of the automation.
+          description: |
+            The current status of the automation.
+
+            - `enabled`: the automation is on, and new runs start when its trigger event is received.
+            - `disabled`: the automation is off, and no runs start or are in progress.
+            - `draining`: the automation was stopped while runs were in progress. No new runs start, the running ones finish, and it becomes `disabled` when its last run ends.
         created_at:
           type: string
           description: The date and time the automation was created.
