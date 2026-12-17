@@ -2495,6 +2495,10 @@ paths:
       tags:
         - Automations
       summary: Stop an automation
+      description: >-
+        Stops an automation so no new runs start. By default, runs in progress
+        and runs waiting on the plan's automation run limit are cancelled. Set
+        `drain` to `true` to let runs in progress finish instead.
       parameters:
         - name: automation_id
           in: path
@@ -2503,6 +2507,12 @@ paths:
             type: string
             format: uuid
           description: The ID of the automation.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopAutomationRequest'
       responses:
         '200':
           description: OK
@@ -2510,6 +2520,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StopAutomationResponse'
+        '422':
+          description: The request body is invalid. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                name: validation_error
+                statusCode: 422
+                message: The `drain` field must be a `boolean`.
   /automations/{automation_id}/runs:
     get:
       operationId: automations/list-runs
@@ -8553,6 +8573,17 @@ components:
         id:
           type: string
           description: The ID of the duplicated automation.
+    StopAutomationRequest:
+      type: object
+      properties:
+        drain:
+          type: boolean
+          default: false
+          description: |
+            How to handle runs in progress.
+
+            - `false`: the automation becomes `disabled`. Runs in progress and runs waiting on the plan's automation run limit are cancelled.
+            - `true`: no new runs start and runs in progress finish. The automation becomes `draining`, then `disabled` when its last run ends. If no run is in progress, it becomes `disabled` right away.
     StopAutomationResponse:
       type: object
       properties:
@@ -8565,7 +8596,14 @@ components:
           description: The ID of the stopped automation.
         status:
           type: string
-          description: The status of the automation after stopping.
+          enum:
+            - disabled
+            - draining
+          description: |
+            The status of the automation after stopping.
+
+            - `disabled`: the automation is off and no runs are in progress.
+            - `draining`: `drain` was `true` and runs are still in progress. No new runs start, and the automation becomes `disabled` when its last run ends.
           example: disabled
     CancelAutomationRunResponse:
       type: object
