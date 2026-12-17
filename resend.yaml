@@ -974,7 +974,7 @@ paths:
         - Security Checks
       summary: Run security checks
       description: >-
-        Runs every security check again, in the background. Results are usually ready within a minute: poll `GET /security-checks` until `evaluated_at` changes. If the checks ran in the last 15 seconds, no new run starts and `evaluated_at` stays the same. If a run is already queued, the request joins it. Needs a full access API key.
+        Runs every security check again, in the background. Results are usually ready within a minute: poll `GET /security-checks` until `evaluated_at` changes. If a recheck was requested or finished in the last 15 seconds, no new run starts. If a run is already queued, the request joins it. Needs a full access API key.
       responses:
         '202':
           description: Accepted
@@ -5852,7 +5852,7 @@ components:
           description: How many things make the check fail, including ones not listed in `findings`.
         findings:
           type: array
-          description: Up to 100 of the things that make the check fail. Findings about members are never listed; `finding_count` counts them. A key or app used since the check last ran is left out.
+          description: Up to 100 of the things that make the check fail. Findings about members are never listed; `finding_count` counts them. For `api_keys.recently_used` and `oauth_grants.recently_used`, a key or app used since the check last ran is left out.
           items:
             oneOf:
               - $ref: '#/components/schemas/SecurityCheckApiKeyFinding'
