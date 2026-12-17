@@ -2602,11 +2602,11 @@ paths:
         - Automations
       summary: Retry an automation run
       description: >-
-        Retries a run that failed on Resend's side in the last 30 days, such as
-        an internal error, or a run stopped by the automation run limit. A run
-        that failed because of its setup, such as an unverified domain or a
-        missing template, fails the same way again, so fix the automation
-        instead. The automation must be enabled.
+        Retries a run that stopped at the plan's automation run limit, or a run
+        that failed with an internal error in the last 30 days. A run that failed
+        because of its setup, such as an unverified domain or a missing
+        template, would fail the same way again, so fix the automation instead.
+        The automation must be enabled.
       parameters:
         - name: automation_id
           in: path
@@ -2638,7 +2638,7 @@ paths:
               example:
                 name: validation_error
                 statusCode: 422
-                message: "Only runs that failed on Resend's side can be retried."
+                message: This run was already retried.
         '429':
           description: >-
             The plan is over its automation run limit. Upgrade the plan or turn
