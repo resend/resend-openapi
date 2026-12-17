@@ -2595,6 +2595,56 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CancelAutomationRunResponse'
+  /automations/{automation_id}/runs/{run_id}/retry:
+    post:
+      operationId: automations/retry-run
+      tags:
+        - Automations
+      summary: Retry an automation run
+      description: >-
+        Retries a run that failed on Resend's side or stopped because the plan's
+        automation run limit was reached. A failed run is retried as a new run
+        for the same event, and the response has the new run's ID. A run that
+        hit the run limit resumes, and the response has its own ID. Returns 404
+        if the automation or run doesn't exist, and 429 if the plan is still
+        over its automation run limit.
+      parameters:
+        - name: automation_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The ID of the automation.
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The ID of the automation run to retry.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryAutomationRunResponse'
+        '422':
+          description: >-
+            The run can't be retried: it failed because of its own setup, it
+            already sent an email, it failed more than 30 days ago, it was
+            already retried, the automation's trigger changed since it ran, it
+            is still running or finished, it is a test run, or the automation
+            is not enabled. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                name: validation_error
+                statusCode: 422
+                message: "Only runs that failed on Resend's side can be retried."
   /events:
     post:
       operationId: events/create
@@ -8503,6 +8553,19 @@ components:
           type: string
           description: The status of the automation run after cancelling.
           example: cancelled
+    RetryAutomationRunResponse:
+      type: object
+      properties:
+        object:
+          type: string
+          description: Type of the response object.
+          example: automation_run
+        id:
+          type: string
+          description: >-
+            The ID of the run that carries on the retry. For a run that failed,
+            this is a new run. For a run that hit the run limit, this is the
+            same run, which resumes.
     AutomationRunStep:
       type: object
       description: A step execution within an automation run.
