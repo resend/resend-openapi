@@ -2602,12 +2602,11 @@ paths:
         - Automations
       summary: Retry an automation run
       description: >-
-        Retries a run that failed on Resend's side or stopped because the plan's
-        automation run limit was reached. A failed run is retried as a new run
-        for the same event, and the response has the new run's ID. A run that
-        hit the run limit resumes, and the response has its own ID. Returns 404
-        if the automation or run doesn't exist, and 429 if the plan is still
-        over its automation run limit.
+        Retries a run that failed on Resend's side in the last 30 days, such as
+        an internal error, or a run stopped by the automation run limit. A run
+        that failed because of its setup, such as an unverified domain or a
+        missing template, fails the same way again, so fix the automation
+        instead. The automation must be enabled.
       parameters:
         - name: automation_id
           in: path
@@ -2622,7 +2621,7 @@ paths:
           schema:
             type: string
             format: uuid
-          description: The ID of the automation run to retry.
+          description: The ID of the automation run.
       responses:
         '200':
           description: OK
@@ -2631,12 +2630,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/RetryAutomationRunResponse'
         '422':
-          description: >-
-            The run can't be retried: it failed because of its own setup, it
-            already sent an email, it failed more than 30 days ago, it was
-            already retried, the automation's trigger changed since it ran, it
-            is still running or finished, it is a test run, or the automation
-            is not enabled. Nothing changes.
+          description: The run can't be retried. The `message` says why. Nothing changes.
           content:
             application/json:
               schema:
@@ -2645,6 +2639,18 @@ paths:
                 name: validation_error
                 statusCode: 422
                 message: "Only runs that failed on Resend's side can be retried."
+        '429':
+          description: >-
+            The plan is over its automation run limit. Upgrade the plan or turn
+            on pay-as-you-go, then retry the run. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunQuotaExceededError'
+              example:
+                name: run_quota_exceeded
+                statusCode: 429
+                message: "You have reached your plan's automation run limit."
   /events:
     post:
       operationId: events/create
@@ -7388,6 +7394,22 @@ components:
           type: boolean
           description: Indicates whether the template was successfully deleted.
           example: true
+    RunQuotaExceededError:
+      type: object
+      description: Returned when the plan is over its automation run limit.
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - run_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: Explains which limit was reached.
     ResourceInUseError:
       type: object
       description: >-
@@ -8563,9 +8585,9 @@ components:
         id:
           type: string
           description: >-
-            The ID of the run that carries on the retry. For a run that failed,
-            this is a new run. For a run that hit the run limit, this is the
-            same run, which resumes.
+            The ID of the retried run. A failed run is retried as a new run
+            with a new ID. A run stopped by the automation run limit resumes
+            and keeps its ID.
     AutomationRunStep:
       type: object
       description: A step execution within an automation run.
