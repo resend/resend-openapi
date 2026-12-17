@@ -2595,6 +2595,62 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CancelAutomationRunResponse'
+  /automations/{automation_id}/runs/{run_id}/retry:
+    post:
+      operationId: automations/retry-run
+      tags:
+        - Automations
+      summary: Retry an automation run
+      description: >-
+        Retries a run that stopped at the plan's automation run limit, or a run
+        that failed with an internal error in the last 30 days. A run that failed
+        because of its setup, such as an unverified domain or a missing
+        template, would fail the same way again, so fix the automation instead.
+        The automation must be enabled.
+      parameters:
+        - name: automation_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The ID of the automation.
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The ID of the automation run.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryAutomationRunResponse'
+        '422':
+          description: The run can't be retried. The `message` says why. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                name: validation_error
+                statusCode: 422
+                message: This run was already retried.
+        '429':
+          description: >-
+            The plan is over its automation run limit. Upgrade the plan or turn
+            on pay-as-you-go, then retry the run. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunQuotaExceededError'
+              example:
+                name: run_quota_exceeded
+                statusCode: 429
+                message: "You have reached your plan's automation run limit."
   /events:
     post:
       operationId: events/create
@@ -7338,6 +7394,22 @@ components:
           type: boolean
           description: Indicates whether the template was successfully deleted.
           example: true
+    RunQuotaExceededError:
+      type: object
+      description: Returned when the plan is over its automation run limit.
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - run_quota_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: Explains which limit was reached.
     ResourceInUseError:
       type: object
       description: >-
@@ -8503,6 +8575,19 @@ components:
           type: string
           description: The status of the automation run after cancelling.
           example: cancelled
+    RetryAutomationRunResponse:
+      type: object
+      properties:
+        object:
+          type: string
+          description: Type of the response object.
+          example: automation_run
+        id:
+          type: string
+          description: >-
+            The ID of the retried run. A failed run is retried as a new run
+            with a new ID. A run stopped by the automation run limit resumes
+            and keeps its ID.
     AutomationRunStep:
       type: object
       description: A step execution within an automation run.
