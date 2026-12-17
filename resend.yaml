@@ -44,6 +44,8 @@ tags:
     description: Create and manage Events through the Resend API.
   - name: OAuth
     description: List and manage OAuth grants through the Resend API.
+  - name: Security Checks
+    description: Read and run your team's security checks through the Resend API.
   - name: Usage
     description: Retrieve your account usage and plan limits through the Resend API.
   - name: Inboxes
@@ -951,6 +953,75 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RevokeOAuthGrantResponse'
+  /security-checks:
+    get:
+      operationId: security-checks/list
+      tags:
+        - Security Checks
+      summary: Retrieve a list of security checks
+      description: Returns all of your team's security checks, with each check's status and findings. The list is never paginated. Needs a full access API key.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSecurityChecksResponse'
+  /security-checks/recheck:
+    post:
+      operationId: security-checks/recheck
+      tags:
+        - Security Checks
+      summary: Run security checks
+      description: >-
+        Runs every security check again, in the background. Results are usually ready within a minute: poll `GET /security-checks` until `evaluated_at` changes. If the checks ran in the last 15 seconds, no new run starts and `evaluated_at` stays the same. If a run is already queued, the request joins it. Needs a full access API key.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecheckSecurityChecksResponse'
+        '429':
+          description: >-
+            The team ran the checks 10 times in the last hour or 50 times in the last day, counting the dashboard and the MCP server. The `retry-after` header says how many seconds to wait. No run starts.
+          headers:
+            retry-after:
+              schema:
+                type: integer
+              description: Seconds until the team can run the checks again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecheckRateLimitError'
+              example:
+                name: rate_limit_exceeded
+                statusCode: 429
+                message: Too many rechecks. You can recheck 10 times an hour and 50 times a day.
+  /security-checks/{security_check_id}:
+    get:
+      operationId: security-checks/get
+      tags:
+        - Security Checks
+      summary: Retrieve a single security check
+      description: Needs a full access API key.
+      parameters:
+        - name: security_check_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: api_keys.recently_used
+          description: 'The security check ID: `team.mfa_required`, `team.owner_ratio`, `members.mfa_enabled`, `members.recently_signed_in`, `api_keys.least_privilege`, `api_keys.recently_used`, `oauth_grants.recently_used` or `sdks.up_to_date`. An unknown ID returns a 404.'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityCheck'
+        '404':
+          description: No security check has this ID.
   /templates:
     post:
       operationId: templates/create
@@ -5705,6 +5776,170 @@ components:
         revoked_reason:
           type: string
           description: The reason the OAuth grant was revoked.
+    ListSecurityChecksResponse:
+      type: object
+      required: [object, has_more, data]
+      properties:
+        object:
+          type: string
+          enum: [list]
+          description: Type of the response object.
+        has_more:
+          type: boolean
+          enum: [false]
+          description: Always false. Every check is in `data`.
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SecurityCheck'
+    SecurityCheck:
+      type: object
+      required:
+        - object
+        - id
+        - severity
+        - status
+        - title
+        - description
+        - criteria
+        - dashboard_url
+        - evaluated_at
+        - status_changed_at
+        - finding_count
+        - findings
+      properties:
+        object:
+          type: string
+          enum: [security_check]
+          description: The type of object.
+        id:
+          type: string
+          description: The security check ID.
+          example: api_keys.recently_used
+        severity:
+          type: string
+          enum: [high, medium, low]
+          description: How much the check counts toward the security score.
+        status:
+          type: string
+          enum: [passed, failed, unknown]
+          description: '`unknown` means the check hasn''t run yet, or couldn''t reach a result.'
+        title:
+          type: string
+          description: The check's name.
+          example: API key usage
+        description:
+          type: string
+          description: What the current status means.
+        criteria:
+          type: string
+          description: 'How the check decides: what counts and what doesn''t. The same for every status.'
+        dashboard_url:
+          type: [string, "null"]
+          description: The dashboard page where you can fix the check, or null.
+          example: https://resend.com/api-keys
+        evaluated_at:
+          type: [string, "null"]
+          description: When the check last ran, or null if it hasn't run yet.
+          example: '2026-12-10 03:00:00+00'
+        status_changed_at:
+          type: [string, "null"]
+          description: When the status last changed, or null if the check hasn't run yet.
+          example: '2026-12-03 03:00:00+00'
+        finding_count:
+          type: integer
+          minimum: 0
+          description: How many things make the check fail, including ones not listed in `findings`.
+        findings:
+          type: array
+          description: Up to 100 of the things that make the check fail. Findings about members are never listed; `finding_count` counts them. A key or app used since the check last ran is left out.
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/SecurityCheckApiKeyFinding'
+              - $ref: '#/components/schemas/SecurityCheckOAuthGrantFinding'
+              - $ref: '#/components/schemas/SecurityCheckSdkVersionFinding'
+            discriminator:
+              propertyName: object
+              mapping:
+                api_key: '#/components/schemas/SecurityCheckApiKeyFinding'
+                oauth_grant: '#/components/schemas/SecurityCheckOAuthGrantFinding'
+                sdk_version: '#/components/schemas/SecurityCheckSdkVersionFinding'
+    SecurityCheckApiKeyFinding:
+      type: object
+      required: [object, id, name]
+      properties:
+        object:
+          type: string
+          enum: [api_key]
+        id:
+          type: string
+          description: The API key ID.
+        name:
+          type: string
+          description: The API key name.
+    SecurityCheckOAuthGrantFinding:
+      type: object
+      required: [object, id, name]
+      properties:
+        object:
+          type: string
+          enum: [oauth_grant]
+        id:
+          type: string
+          description: The OAuth grant ID.
+        name:
+          type: string
+          description: The name of the app the grant was issued to.
+    SecurityCheckSdkVersionFinding:
+      type: object
+      required: [object, id, name, latest_version, api_key_names, caller_count]
+      properties:
+        object:
+          type: string
+          enum: [sdk_version]
+        id:
+          type: string
+          description: The SDK and version.
+          example: resend-node@3.2.0
+        name:
+          type: string
+          description: The SDK name and version.
+        latest_version:
+          type: [string, "null"]
+          description: The latest release of that SDK. Null for a result saved before the check recorded it.
+        api_key_names:
+          type: [array, "null"]
+          items:
+            type: string
+          description: Up to 10 API keys that sent requests with that version. Null for a result saved before the check recorded it.
+        caller_count:
+          type: [integer, "null"]
+          minimum: 0
+          description: Every API key, app and Vercel OIDC identity that sent requests with that version. More than the number of names means `api_key_names` is partial. Null for a result saved before the check recorded it.
+    RecheckSecurityChecksResponse:
+      type: object
+      required: [object]
+      properties:
+        object:
+          type: string
+          enum: [security_check_recheck]
+          description: The type of object.
+    RecheckRateLimitError:
+      type: object
+      description: Returned when the team ran the security checks too often.
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 429
+        name:
+          type: string
+          enum:
+            - rate_limit_exceeded
+          description: The error name.
+        message:
+          type: string
+          description: A human-readable explanation.
     DeleteApiKeyResponse:
       type: object
       properties:
