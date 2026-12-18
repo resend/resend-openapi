@@ -2435,8 +2435,10 @@ paths:
           description: >-
             The body or graph is not valid, a step uses a segment, topic,
             contact property or template that can't be used, the graph is
-            edited while the automation is enabled, or turning on a `disabled`
-            or `draining` automation would make a send email step fail.
+            edited while the automation is enabled, a step uses a step type
+            that is not available for the team yet (such as `skip_repeats`),
+            or turning on a `disabled` or `draining` automation would make a
+            send email step fail.
             Nothing changes.
           content:
             application/json:
@@ -2493,6 +2495,10 @@ paths:
       tags:
         - Automations
       summary: Stop an automation
+      description: >-
+        Stops an automation so no new runs start. By default, runs in progress
+        and runs waiting on the plan's automation run limit are cancelled. Set
+        `drain` to `true` to let runs in progress finish instead.
       parameters:
         - name: automation_id
           in: path
@@ -2501,6 +2507,12 @@ paths:
             type: string
             format: uuid
           description: The ID of the automation.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopAutomationRequest'
       responses:
         '200':
           description: OK
@@ -2508,6 +2520,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StopAutomationResponse'
+        '422':
+          description: The request body is invalid. Nothing changes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                name: validation_error
+                statusCode: 422
+                message: The `drain` field must be a `boolean`.
   /automations/{automation_id}/runs:
     get:
       operationId: automations/list-runs
@@ -8154,7 +8176,7 @@ components:
           $ref: '#/components/schemas/AutomationContactUpdateStepConfig'
     AutomationGenericStep:
       type: object
-      description: A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete`, `add_to_segment` or `topic_update` step.
+      description: A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete`, `add_to_segment`, `skip_repeats` or `topic_update` step.
       required:
         - key
         - type
@@ -8172,6 +8194,7 @@ components:
             - condition
             - contact_delete
             - add_to_segment
+            - skip_repeats
             - topic_update
           description: The type of automation step.
         config:
@@ -8185,6 +8208,7 @@ components:
             - **condition**: A rule tree with `type` (`rule`, `and`, `or`), `field`, `operator`, and `value`
             - **contact_delete**: `{}`
             - **add_to_segment**: `{ segment_id: string }`
+            - **skip_repeats**: `{ skip: "always" }` or `{ skip: "for", duration: string }` — lets each contact through the step only once. With `always`, the block lasts until the contact stops reaching the step for 180 days (each blocked arrival renews it). With `for`, the contact is let through once per `duration`, a human-readable duration (e.g. `"7 days"`) between 1 hour and 90 days. No other fields are accepted. Teams without access to this step type get a 422 `validation_error`.
             - **topic_update**: `{ topic_id: string, subscription: "opt_in" | "opt_out" }` opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved.
     VariableRef:
       type: object
@@ -8328,6 +8352,7 @@ components:
             - contact_update
             - contact_delete
             - add_to_segment
+            - skip_repeats
             - topic_update
           description: The type of automation step.
         config:
@@ -8336,6 +8361,7 @@ components:
             Configuration for the step. Shape depends on `type`.
             For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `"30 minutes"`).
             For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration.
+            For `skip_repeats` steps, config contains `{ skip: "always" }` or `{ skip: "for", duration: string }` where `duration` is a human-readable duration (e.g. `"7 days"`).
             For `topic_update` steps, config contains `{ topic_id: string, subscription: "opt_in" | "opt_out" }`, which opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved.
     AutomationConnection:
       type: object
@@ -8551,6 +8577,17 @@ components:
         id:
           type: string
           description: The ID of the duplicated automation.
+    StopAutomationRequest:
+      type: object
+      properties:
+        drain:
+          type: boolean
+          default: false
+          description: |
+            How to handle runs in progress.
+
+            - `false`: the automation becomes `disabled`. Runs in progress and runs waiting on the plan's automation run limit are cancelled.
+            - `true`: no new runs start and runs in progress finish. The automation becomes `draining`, then `disabled` when its last run ends. If no run is in progress, it becomes `disabled` right away.
     StopAutomationResponse:
       type: object
       properties:
@@ -8563,7 +8600,14 @@ components:
           description: The ID of the stopped automation.
         status:
           type: string
-          description: The status of the automation after stopping.
+          enum:
+            - disabled
+            - draining
+          description: |
+            The status of the automation after stopping.
+
+            - `disabled`: the automation is off and no runs are in progress.
+            - `draining`: `drain` was `true` and runs are still in progress. No new runs start, and the automation becomes `disabled` when its last run ends.
           example: disabled
     CancelAutomationRunResponse:
       type: object
@@ -8610,6 +8654,7 @@ components:
             - contact_update
             - contact_delete
             - add_to_segment
+            - skip_repeats
             - topic_update
           description: The type of automation step.
         status:
@@ -8626,7 +8671,10 @@ components:
         output:
           type: [object, "null"]
           description: >-
-            The output produced by the step, if any. A completed `topic_update` step
+            The output produced by the step, if any. When a `skip_repeats` step stops a run, the step's status is `skipped`
+            and its output is `{ skipped: true, reason: "skip_repeats", blocking_run_id: string, contact_id?: string }`,
+            where `blocking_run_id` is the ID of the earlier run that let the contact through.
+            A completed `topic_update` step
             has `{ contact_id: string, topic_id: string, subscription: "opt_in" | "opt_out", changed: boolean }`.
             `changed` is false when the contact's subscription already matched.
             A `topic_update` step does not skip the run, except for the existing `contact_deleted` reason.
@@ -8659,7 +8707,7 @@ components:
           description: The current status of the automation run. `cancelled` runs were stopped on purpose, `skipped` runs ended on their own.
         status_reason:
           type: string
-          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.
+          description: The reason behind the run's status, for example `missing_variable` for a `failed` run. A `skipped` run has the reason `contact_deleted` or `skip_repeats`. Only present on `failed` and `skipped` runs.
           example: missing_variable
         started_at:
           type: [string, "null"]
@@ -8696,7 +8744,7 @@ components:
           description: The current status of the automation run. `cancelled` runs were stopped on purpose, `skipped` runs ended on their own.
         status_reason:
           type: string
-          description: The reason behind the run's status, for example `missing_variable` or `contact_deleted`. Only present on `failed` and `skipped` runs.
+          description: The reason behind the run's status, for example `missing_variable` for a `failed` run. A `skipped` run has the reason `contact_deleted` or `skip_repeats`. Only present on `failed` and `skipped` runs.
           example: missing_variable
         started_at:
           type: [string, "null"]
