@@ -8176,7 +8176,7 @@ components:
           $ref: '#/components/schemas/AutomationContactUpdateStepConfig'
     AutomationGenericStep:
       type: object
-      description: A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete`, `add_to_segment` or `skip_repeats` step.
+      description: A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete`, `add_to_segment`, `skip_repeats` or `topic_update` step.
       required:
         - key
         - type
@@ -8195,6 +8195,7 @@ components:
             - contact_delete
             - add_to_segment
             - skip_repeats
+            - topic_update
           description: The type of automation step.
         config:
           type: object
@@ -8208,6 +8209,7 @@ components:
             - **contact_delete**: `{}`
             - **add_to_segment**: `{ segment_id: string }`
             - **skip_repeats**: `{ skip: "always" }` or `{ skip: "for", duration: string }` — lets each contact through the step only once. With `always`, the block lasts until the contact stops reaching the step for 180 days (each blocked arrival renews it). With `for`, the contact is let through once per `duration`, a human-readable duration (e.g. `"7 days"`) between 1 hour and 90 days. No other fields are accepted. Teams without access to this step type get a 422 `validation_error`.
+            - **topic_update**: `{ topic_id: string, subscription: "opt_in" | "opt_out" }` opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved.
     VariableRef:
       type: object
       description: >-
@@ -8351,6 +8353,7 @@ components:
             - contact_delete
             - add_to_segment
             - skip_repeats
+            - topic_update
           description: The type of automation step.
         config:
           type: object
@@ -8359,6 +8362,7 @@ components:
             For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `"30 minutes"`).
             For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration.
             For `skip_repeats` steps, config contains `{ skip: "always" }` or `{ skip: "for", duration: string }` where `duration` is a human-readable duration (e.g. `"7 days"`).
+            For `topic_update` steps, config contains `{ topic_id: string, subscription: "opt_in" | "opt_out" }`, which opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved.
     AutomationConnection:
       type: object
       description: A connection between two steps in the automation graph.
@@ -8651,6 +8655,7 @@ components:
             - contact_delete
             - add_to_segment
             - skip_repeats
+            - topic_update
           description: The type of automation step.
         status:
           type: string
@@ -8669,6 +8674,10 @@ components:
             The output produced by the step, if any. When a `skip_repeats` step stops a run, the step's status is `skipped`
             and its output is `{ skipped: true, reason: "skip_repeats", blocking_run_id: string, contact_id?: string }`,
             where `blocking_run_id` is the ID of the earlier run that let the contact through.
+            A completed `topic_update` step
+            has `{ contact_id: string, topic_id: string, subscription: "opt_in" | "opt_out", changed: boolean }`.
+            `changed` is false when the contact's subscription already matched.
+            A `topic_update` step does not skip the run, except for the existing `contact_deleted` reason.
         error:
           type: [object, "null"]
           description: The error produced by the step, if any.
