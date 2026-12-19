@@ -26,6 +26,8 @@ tags:
     description: Real-time event notifications delivered to your registered webhook endpoint. Each delivery is signed using Svix headers (`svix-id`, `svix-timestamp`, `svix-signature`); verify them before acting on the payload.
   - name: Templates
     description: Create and manage Templates through the Resend API.
+  - name: Template Folders
+    description: Create and manage Template Folders through the Resend API.
   - name: Broadcasts
     description: Create and manage Broadcasts through the Resend API.
   - name: Segments
@@ -1111,6 +1113,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DuplicateTemplateResponseSuccess'
+  /template-folders:
+    post:
+      operationId: template-folders/create
+      tags:
+        - Template Folders
+      summary: Create a template folder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTemplateFolderRequest'
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateTemplateFolderResponseSuccess'
   /audiences:
     post:
       operationId: audiences/create
@@ -7516,6 +7536,33 @@ components:
           type: string
           description: The object type of the response.
           example: template
+    CreateTemplateFolderRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: The name of the folder. Leading and trailing whitespace is trimmed.
+          example: Onboarding
+        parent_id:
+          type: [string, "null"]
+          format: uuid
+          description: The ID of the parent folder. Omit it or pass `null` to create the folder at the root. Folders can be nested up to 10 levels deep.
+          example: 4d7a0f3e-2b1c-4e8a-9f6d-1a2b3c4d5e6f
+    CreateTemplateFolderResponseSuccess:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the template folder.
+          example: 78261eea-8f8b-4381-83c6-79fa7120f1cf
+        object:
+          type: string
+          description: The object type of the response.
+          example: template_folder
     CreateSegmentOptions:
       type: object
       required:
