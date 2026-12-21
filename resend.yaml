@@ -2437,9 +2437,12 @@ paths:
             contact property or template that can't be used, the graph is
             edited while the automation is enabled, a step uses a step type
             that is not available for the team yet (such as `skip_repeats`),
-            or turning on a `disabled` or `draining` automation would make a
-            send email step fail.
-            Nothing changes.
+            or the automation can't be enabled. Enabling a `disabled` or
+            `draining` automation fails when it has no steps, has no trigger
+            step, has a trigger that is not connected to a step, or has a step
+            that is not valid, such as a send email step whose template is not
+            published. For a step, the message starts with `Step "<key>":`.
+            Nothing is published and the status does not change.
           content:
             application/json:
               schema:
@@ -2448,6 +2451,18 @@ paths:
                 name: validation_error
                 statusCode: 422
                 message: 'Step "send_welcome": The template variable "MANAGE_EMAIL_URL" has no fallback value and is not set in the step.'
+        '409':
+          description: >-
+            The automation changed while it was being enabled. Nothing is
+            published and the status does not change. Try again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceLockedError'
+              example:
+                name: resource_locked
+                statusCode: 409
+                message: The automation changed while it was being enabled. Try again.
     delete:
       operationId: automations/remove
       tags:
@@ -2474,6 +2489,9 @@ paths:
       tags:
         - Automations
       summary: Duplicate an automation
+      description: >-
+        Creates a copy of an automation. The copy starts `disabled` and runs
+        only after it is enabled.
       parameters:
         - name: automation_id
           in: path
@@ -7479,6 +7497,23 @@ components:
                   - enabled
                   - draining
                 description: The current status of the resource that uses this one.
+    ResourceLockedError:
+      type: object
+      description: Returned when a resource changed while the request was being processed.
+      properties:
+        statusCode:
+          type: integer
+          description: The HTTP status code.
+          example: 409
+        name:
+          type: string
+          enum:
+            - resource_locked
+          description: The error name.
+        message:
+          type: string
+          description: Explains what changed and what to do next.
+          example: The automation changed while it was being enabled. Try again.
     ValidationError:
       type: object
       description: Returned when the request is well formed but can't be processed as sent.
@@ -8518,6 +8553,7 @@ components:
       description: >
         At least one of `name`, `status`, or `steps` and `connections` must be provided.
         When updating the workflow graph, both `steps` and `connections` must be provided together.
+        Sending `steps` and `connections` replaces the workflow, including any unpublished draft.
       properties:
         name:
           type: string
@@ -8529,8 +8565,11 @@ components:
             - enabled
             - disabled
           description: >-
-            The status of the automation. Setting `enabled` checks the send
-            email steps first.
+            The status of the automation. Setting `enabled` on a `disabled` or
+            `draining` automation checks and publishes its latest workflow,
+            including any unpublished draft, then turns it on. Setting `enabled`
+            on an automation that is already `enabled` with a published workflow
+            changes nothing, and an unpublished draft stays unpublished.
         steps:
           type: array
           minItems: 1
