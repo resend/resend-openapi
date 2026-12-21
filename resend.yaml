@@ -2437,12 +2437,11 @@ paths:
             contact property or template that can't be used, the graph is
             edited while the automation is enabled, a step uses a step type
             that is not available for the team yet (such as `skip_repeats`),
-            or the workflow can't be published when a `disabled` or `draining`
-            automation is enabled. Enabling fails when the automation has no
-            steps, has no trigger step, has a trigger that is not connected to
-            a step, or has a step that is not valid (for example, a send email
-            step whose template is not published). The message names the step
-            as `Step "<key>": <message>`.
+            or the automation can't be enabled. Enabling a `disabled` or
+            `draining` automation fails when it has no steps, has no trigger
+            step, has a trigger that is not connected to a step, or has a step
+            that is not valid, such as a send email step whose template is not
+            published. For a step, the message starts with `Step "<key>":`.
             Nothing is published and the status does not change.
           content:
             application/json:
