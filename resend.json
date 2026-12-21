@@ -3812,7 +3812,7 @@
             }
           },
           "422": {
-            "description": "The body or graph is not valid, a step uses a segment, topic, contact property or template that can't be used, the graph is edited while the automation is enabled, a step uses a step type that is not available for the team yet (such as `skip_repeats`), or turning on a `disabled` or `draining` automation would make a send email step fail. Nothing changes.",
+            "description": "The body or graph is not valid, a step uses a segment, topic, contact property or template that can't be used, the graph is edited while the automation is enabled, a step uses a step type that is not available for the team yet (such as `skip_repeats`), or the automation can't be enabled. Enabling a `disabled` or `draining` automation fails when it has no steps, has no trigger step, has a trigger that is not connected to a step, or has a step that is not valid, such as a send email step whose template is not published. For a step, the message starts with `Step \"<key>\":`. Nothing is published and the status does not change.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3822,6 +3822,21 @@
                   "name": "validation_error",
                   "statusCode": 422,
                   "message": "Step \"send_welcome\": The template variable \"MANAGE_EMAIL_URL\" has no fallback value and is not set in the step."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The automation changed while it was being enabled. Nothing is published and the status does not change. Try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLockedError"
+                },
+                "example": {
+                  "name": "resource_locked",
+                  "statusCode": 409,
+                  "message": "The automation changed while it was being enabled. Try again."
                 }
               }
             }
@@ -3867,6 +3882,7 @@
           "Automations"
         ],
         "summary": "Duplicate an automation",
+        "description": "Creates a copy of an automation. The copy starts `disabled` and runs only after it is enabled.",
         "parameters": [
           {
             "name": "automation_id",
@@ -11102,6 +11118,29 @@
           }
         }
       },
+      "ResourceLockedError": {
+        "type": "object",
+        "description": "Returned when a resource changed while the request was being processed.",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "description": "The HTTP status code.",
+            "example": 409
+          },
+          "name": {
+            "type": "string",
+            "enum": [
+              "resource_locked"
+            ],
+            "description": "The error name."
+          },
+          "message": {
+            "type": "string",
+            "description": "Explains what changed and what to do next.",
+            "example": "The automation changed while it was being enabled. Try again."
+          }
+        }
+      },
       "ValidationError": {
         "type": "object",
         "description": "Returned when the request is well formed but can't be processed as sent.",
@@ -12101,7 +12140,7 @@
       },
       "AutomationGenericStep": {
         "type": "object",
-        "description": "A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete`, `add_to_segment` or `skip_repeats` step.",
+        "description": "A `trigger`, `delay`, `wait_for_event`, `condition`, `contact_delete`, `add_to_segment`, `skip_repeats` or `topic_update` step.",
         "required": [
           "key",
           "type",
@@ -12121,14 +12160,15 @@
               "condition",
               "contact_delete",
               "add_to_segment",
-              "skip_repeats"
+              "skip_repeats",
+              "topic_update"
             ],
             "description": "The type of automation step."
           },
           "config": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Configuration for the step. Shape depends on `type`: - **trigger**: `{ event_name: string }` - **delay**: `{ duration: string }` — a human-readable duration (e.g. `\"30 minutes\"`) - **wait_for_event**: `{ event_name: string, timeout?: string, filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `\"1 hour\"`) - **condition**: A rule tree with `type` (`rule`, `and`, `or`), `field`, `operator`, and `value` - **contact_delete**: `{}` - **add_to_segment**: `{ segment_id: string }` - **skip_repeats**: `{ skip: \"always\" }` or `{ skip: \"for\", duration: string }` — lets each contact through the step only once. With `always`, the block lasts until the contact stops reaching the step for 180 days (each blocked arrival renews it). With `for`, the contact is let through once per `duration`, a human-readable duration (e.g. `\"7 days\"`) between 1 hour and 90 days. No other fields are accepted. Teams without access to this step type get a 422 `validation_error`.\n"
+            "description": "Configuration for the step. Shape depends on `type`: - **trigger**: `{ event_name: string }` - **delay**: `{ duration: string }` — a human-readable duration (e.g. `\"30 minutes\"`) - **wait_for_event**: `{ event_name: string, timeout?: string, filter_rule?: object }` — `timeout` is a human-readable duration (e.g. `\"1 hour\"`) - **condition**: A rule tree with `type` (`rule`, `and`, `or`), `field`, `operator`, and `value` - **contact_delete**: `{}` - **add_to_segment**: `{ segment_id: string }` - **skip_repeats**: `{ skip: \"always\" }` or `{ skip: \"for\", duration: string }` — lets each contact through the step only once. With `always`, the block lasts until the contact stops reaching the step for 180 days (each blocked arrival renews it). With `for`, the contact is let through once per `duration`, a human-readable duration (e.g. `\"7 days\"`) between 1 hour and 90 days. No other fields are accepted. Teams without access to this step type get a 422 `validation_error`. - **topic_update**: `{ topic_id: string, subscription: \"opt_in\" | \"opt_out\" }` opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved.\n"
           }
         }
       },
@@ -12354,13 +12394,14 @@
               "contact_update",
               "contact_delete",
               "add_to_segment",
-              "skip_repeats"
+              "skip_repeats",
+              "topic_update"
             ],
             "description": "The type of automation step."
           },
           "config": {
             "type": "object",
-            "description": "Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `\"30 minutes\"`). For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration. For `skip_repeats` steps, config contains `{ skip: \"always\" }` or `{ skip: \"for\", duration: string }` where `duration` is a human-readable duration (e.g. `\"7 days\"`).\n"
+            "description": "Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `\"30 minutes\"`). For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration. For `skip_repeats` steps, config contains `{ skip: \"always\" }` or `{ skip: \"for\", duration: string }` where `duration` is a human-readable duration (e.g. `\"7 days\"`). For `topic_update` steps, config contains `{ topic_id: string, subscription: \"opt_in\" | \"opt_out\" }`, which opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved.\n"
           }
         }
       },
@@ -12560,7 +12601,7 @@
       },
       "PatchAutomationRequest": {
         "type": "object",
-        "description": "At least one of `name`, `status`, or `steps` and `connections` must be provided. When updating the workflow graph, both `steps` and `connections` must be provided together.\n",
+        "description": "At least one of `name`, `status`, or `steps` and `connections` must be provided. When updating the workflow graph, both `steps` and `connections` must be provided together. Sending `steps` and `connections` replaces the workflow, including any unpublished draft.\n",
         "properties": {
           "name": {
             "type": "string",
@@ -12573,7 +12614,7 @@
               "enabled",
               "disabled"
             ],
-            "description": "The status of the automation. Setting `enabled` checks the send email steps first."
+            "description": "The status of the automation. Setting `enabled` on a `disabled` or `draining` automation checks and publishes its latest workflow, including any unpublished draft, then turns it on. Setting `enabled` on an automation that is already `enabled` with a published workflow changes nothing, and an unpublished draft stays unpublished."
           },
           "steps": {
             "type": "array",
@@ -12725,7 +12766,8 @@
               "contact_update",
               "contact_delete",
               "add_to_segment",
-              "skip_repeats"
+              "skip_repeats",
+              "topic_update"
             ],
             "description": "The type of automation step."
           },
@@ -12754,7 +12796,7 @@
               "object",
               "null"
             ],
-            "description": "The output produced by the step, if any. When a `skip_repeats` step stops a run, the step's status is `skipped` and its output is `{ skipped: true, reason: \"skip_repeats\", blocking_run_id: string, contact_id?: string }`, where `blocking_run_id` is the ID of the earlier run that let the contact through."
+            "description": "The output produced by the step, if any. When a `skip_repeats` step stops a run, the step's status is `skipped` and its output is `{ skipped: true, reason: \"skip_repeats\", blocking_run_id: string, contact_id?: string }`, where `blocking_run_id` is the ID of the earlier run that let the contact through. A completed `topic_update` step has `{ contact_id: string, topic_id: string, subscription: \"opt_in\" | \"opt_out\", changed: boolean }`. `changed` is false when the contact's subscription already matched. A `topic_update` step does not skip the run, except for the existing `contact_deleted` reason."
           },
           "error": {
             "type": [
