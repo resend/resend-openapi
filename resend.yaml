@@ -959,7 +959,7 @@ paths:
       tags:
         - Security Checks
       summary: Retrieve a list of security checks
-      description: Returns all of your team's security checks, with each check's status and findings. The list is never paginated. Needs a full access API key.
+      description: Returns all of your team's security checks, with each check's status and number of findings. The list is never paginated. Needs a full access API key.
       responses:
         '200':
           description: OK
@@ -974,7 +974,7 @@ paths:
         - Security Checks
       summary: Run security checks
       description: >-
-        Runs every security check again, in the background. Results are usually ready within a minute: poll `GET /security-checks` until `evaluated_at` changes. If a recheck was requested or finished in the last 15 seconds, no new run starts. If a run is already queued, the request joins it. Needs a full access API key.
+        Runs every security check again, in the background. Results are usually ready within a minute: poll `GET /security-checks` until every check's `updated_at` changes. If a recheck was requested or finished in the last 15 seconds, no new run starts. If a run is already queued, the request joins it. Needs a full access API key.
       responses:
         '202':
           description: Accepted
@@ -1020,6 +1020,32 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SecurityCheck'
+        '404':
+          description: No security check has this ID.
+  /security-checks/{security_check_id}/findings:
+    get:
+      operationId: security-checks/list-findings
+      tags:
+        - Security Checks
+      summary: Retrieve a list of findings for a security check
+      description: Returns the API keys, apps, or client versions that the check flags. The list stops at 250 findings and is never paginated. `finding_count` on the check is the full number. Needs a full access API key.
+      parameters:
+        - name: security_check_id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: api_keys.recently_used
+          description: The security check ID.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSecurityCheckFindingsResponse'
+        '403':
+          description: Findings about members (`members.mfa_enabled` and `members.recently_signed_in`) aren't available through the API. Admins can see them in the dashboard, at the check's `dashboard_url`.
         '404':
           description: No security check has this ID.
   /templates:
@@ -5799,14 +5825,13 @@ components:
         - id
         - severity
         - status
-        - title
+        - name
         - description
         - criteria
         - dashboard_url
-        - evaluated_at
+        - updated_at
         - status_changed_at
         - finding_count
-        - findings
       properties:
         object:
           type: string
@@ -5824,7 +5849,7 @@ components:
           type: string
           enum: [passed, failed, unknown]
           description: '`unknown` means the check hasn''t run yet, or couldn''t reach a result.'
-        title:
+        name:
           type: string
           description: The check's name.
           example: API key usage
@@ -5838,7 +5863,7 @@ components:
           type: [string, "null"]
           description: The dashboard page where you can fix the check, or null.
           example: https://resend.com/api-keys
-        evaluated_at:
+        updated_at:
           type: [string, "null"]
           description: When the check last ran, or null if it hasn't run yet.
           example: '2026-12-10 03:00:00+00'
@@ -5849,10 +5874,23 @@ components:
         finding_count:
           type: integer
           minimum: 0
-          description: How many things make the check fail, including ones not listed in `findings`.
-        findings:
+          description: How many API keys, apps, client versions, or members the check flags. A check can fail with a count of 0.
+    ListSecurityCheckFindingsResponse:
+      type: object
+      required: [object, has_more, data]
+      properties:
+        object:
+          type: string
+          enum: [list]
+          description: Type of the response object.
+        has_more:
+          type: boolean
+          enum: [false]
+          description: Always false, even when the check has more than 250 findings.
+        data:
           type: array
-          description: Up to 100 of the things that make the check fail. Findings about members are never listed; `finding_count` counts them. For `api_keys.recently_used` and `oauth_grants.recently_used`, a key or app used since the check last ran is left out.
+          maxItems: 250
+          description: The findings. Always empty for `team.mfa_required` and `team.owner_ratio`. For `api_keys.recently_used` and `oauth_grants.recently_used`, a key or app used since the check last ran is left out.
           items:
             oneOf:
               - $ref: '#/components/schemas/SecurityCheckApiKeyFinding'
@@ -5900,7 +5938,7 @@ components:
         id:
           type: string
           description: The SDK and version.
-          example: resend-node@3.2.0
+          example: resend-node@5.1.0
         name:
           type: string
           description: The SDK name and version.
